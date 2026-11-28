@@ -1,100 +1,23 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ExternalLink, FileText } from 'lucide-react';
-import { projects, site } from '@/data/site';
 import Nav from '@/components/Nav';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Skills from '@/components/Skills';
+import Services from '@/components/Services';
+import Projects from '@/components/Projects';
+import DesignShowcase from '@/components/DesignShowcase';
+import Process from '@/components/Process';
+import WhyMe from '@/components/WhyMe';
+import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import Gallery from '@/components/Gallery';
-import { GithubIcon } from '@/components/Icons';
 
-export const dynamicParams = false;
-export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const p = projects.find((x) => x.slug === slug);
-  if (!p) return {};
-  const title = `${p.name} — ${p.kind} | ${site.name}`;
-  return {
-    title, description: p.description,
-    alternates: { canonical: `/projects/${p.slug}/` },
-    openGraph: { type: 'article', url: `${site.domain}/projects/${p.slug}/`, siteName: site.name, title, description: p.description, images: [{ url: '/og.png', width: 1200, height: 630, alt: title }] },
-    twitter: { card: 'summary_large_image', title, description: p.description, images: ['/og.png'] },
-  };
-}
-
-const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 id={id} className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{children}</h2>;
-
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const i = projects.findIndex((x) => x.slug === slug);
-  if (i < 0) notFound();
-  const p = projects[i];
-  const prev = projects[(i - 1 + projects.length) % projects.length];
-  const next = projects[(i + 1) % projects.length];
-  const hasReal = p.shots.some((s) => s.image);
-  const allReal = p.shots.every((s) => s.image);
-
+export default function Home() {
   return (
     <>
-      <Nav prefix="/" />
-      <main id="main" className="pb-24 pt-28">
-        <div className="container-x">
-          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-mist hover:text-mint"><ArrowLeft size={16} aria-hidden />All projects</Link>
-          <header className="mt-6 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{p.name}</h1>
-              <span className="chip !border-mint/40 !text-mint">{p.status}</span>
-            </div>
-            <p className="mt-2 text-mist">{p.kind}</p>
-            <p className="mt-5 text-lg leading-relaxed text-mist">{p.intro}</p>
-          </header>
-
-          <section id="gallery" className="mt-12 scroll-mt-24" aria-labelledby="gallery-title">
-            <H id="gallery-title">Interface previews</H>
-            <p className="mt-2 max-w-2xl text-sm text-mist">
-              {allReal ? 'Screenshots from the project. Select an image to enlarge it.' : hasReal ? 'Each image is labelled as a real screenshot or a UI concept. Select an image to enlarge it.' : 'These are UI concepts — design explorations of the intended interface, not screenshots of working software. Select an image to enlarge it.'}
-            </p>
-            <div className="mt-6"><Gallery slug={p.slug} shots={p.shots} /></div>
-          </section>
-
-          <div className="mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-12">
-              <section aria-labelledby="objective"><H id="objective">Objective</H><p className="mt-3 leading-relaxed text-mist">{p.objective}</p></section>
-              <section aria-labelledby="walk"><H id="walk">Interface walkthrough</H>
-                <ol className="mt-4 space-y-4">{p.shots.map((s, n) => (
-                  <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint/15 text-sm font-semibold text-mint">{n + 1}</span><div><p className="font-medium">{s.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{s.explains}</p></div></li>
-                ))}</ol>
-              </section>
-              {p.notes.length > 0 && <section aria-labelledby="notes"><H id="notes">Design and development notes</H>
-                <div className="mt-4 space-y-4">{p.notes.map((n) => <div key={n.heading}><p className="font-medium">{n.heading}</p><ul className="mt-1 list-disc space-y-1 pl-5 text-mist">{n.points.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
-              </section>}
-            </div>
-            <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-              <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">Current status</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-mint">{p.status}.</span> {p.statusNote.replace(/^In development\.\s*|^Concept\.\s*/, '')}</p></section>
-              <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">My role</h2><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{r}</li>)}</ul></section>
-              <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? 'Technologies used' : 'Focus areas'}</h2>
-                <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}</ul></section>
-              <section className="card p-5" aria-labelledby="links"><h2 id="links" className="font-display text-lg font-semibold">Links</h2>
-                {p.github || p.liveUrl || p.caseStudyUrl ? (
-                  <div className="mt-3 flex flex-col gap-2 text-sm">
-                    {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-mint"><ExternalLink size={16} aria-hidden />View live project</a>}
-                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-mint"><GithubIcon className="h-4 w-4" />GitHub repository</a>}
-                    {p.caseStudyUrl && <a href={p.caseStudyUrl} className="inline-flex items-center gap-2 text-mist hover:text-mint"><FileText size={16} aria-hidden />Case study</a>}
-                  </div>
-                ) : <p className="mt-2 text-sm text-mist">No public links yet. They will appear here when available.</p>}
-              </section>
-            </aside>
-          </div>
-
-          <nav aria-label="Other projects" className="mt-20 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-            <Link href={`/projects/${prev.slug}/`} className="card flex items-center gap-3 p-4 transition-colors hover:border-mint/50"><ArrowLeft size={18} className="text-mint" aria-hidden /><span><span className="block text-xs text-mist">Previous project</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
-            <Link href={`/projects/${next.slug}/`} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-mint/50"><span><span className="block text-xs text-mist">Next project</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-mint" aria-hidden /></Link>
-          </nav>
-        </div>
+      <Nav />
+      <main id="main">
+        <Hero /><About /><Skills /><Services /><Projects /><DesignShowcase /><Process /><WhyMe /><Contact />
       </main>
-      <Footer prefix="/" />
+      <Footer />
     </>
   );
 }
