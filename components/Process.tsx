@@ -1,0 +1,27 @@
+import { process } from '@/data/site';
+import Reveal from './Reveal';
+
+export default function Process() {
+  return (
+    <section id="process" className="section border-t border-line/60" aria-labelledby="process-title">
+      <div className="container-x">
+        <h2 id="process-title" className="h2">From Idea to Implementation.</h2>
+        <p className="lead">A clear workflow keeps projects predictable, from the first conversation to launch.</p>
+        <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {process.map((s, i) => (
+            <li key={s.title}>
+              <Reveal delay={i * 70}>
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-mint text-sm font-semibold text-mint">{i + 1}</span>
+                  <span className="h-px flex-1 bg-line" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 font-display text-xl font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-mist">{s.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
