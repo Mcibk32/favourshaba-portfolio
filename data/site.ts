@@ -64,11 +64,27 @@ export const services = [
 
 export type ProjectStatus = 'Concept' | 'In development' | 'Completed' | 'Private';
 
+/** One interface preview. Set `image` to a real screenshot in /public/projects/ when you have one; without it a labelled "UI Concept" is drawn. */
+export interface Shot {
+  id: string;
+  title: string;
+  /** Explains what this part of the interface is for. */
+  explains: string;
+  device: 'desktop' | 'mobile';
+  /** Real screenshot path under /public (e.g. '/projects/checkscrow/dashboard.webp'). Empty = UI concept. */
+  image: string;
+  imageSize?: { w: number; h: number };
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
   kind: string;
   description: string;
+  intro: string;
+  objective: string;
+  role: string[];
   /** Technologies ACTUALLY used. Leave empty until confirmed — nothing is shown when empty. */
   technologies: string[];
   /** Descriptive focus areas (not technologies). */
@@ -76,51 +92,101 @@ export interface Project {
   /** Honest notes on design/development challenges and intended functionality. */
   notes: { heading: string; points: string[] }[];
   status: ProjectStatus;
-  /** Path under /public to a real screenshot (e.g. '/projects/checkscrow.png'). Empty = labelled concept mockup. */
-  thumbnail: string;
+  /** Plain-language statement of where the project really is. */
+  statusNote: string;
+  /** First shot is the main preview and must be a desktop screen. */
+  shots: Shot[];
   github: string;
   liveUrl: string;
   caseStudyUrl: string;
 }
 
+const concept = (slug: string, id: string, title: string, device: 'desktop' | 'mobile', explains: string): Shot => ({
+  id, title, explains, device, image: '',
+  alt: `UI concept: ${title} screen for ${slug.replace('-', ' ')}. A design exploration, not a screenshot of working software.`,
+});
+
 // TODO: confirm each `status` is accurate before publishing.
 export const projects: Project[] = [
   {
     slug: 'checkscrow', name: 'Checkscrow', kind: 'Fintech / marketplace',
-    description: 'A Nigerian marketplace and escrow platform concept designed to support safer transactions between buyers and sellers.',
-    technologies: [], focus: ['Escrow flow', 'Trust and safety UX', 'Marketplace'],
+    description: 'A Nigerian escrow and marketplace platform designed to support safer transactions between buyers and sellers, with web and mobile apps in development.',
+    intro: 'Checkscrow is an escrow platform for buyers and sellers in Nigeria. A trade holds the buyer’s payment until the order is confirmed, so both sides can see what has happened and what comes next.',
+    objective: 'Make an escrow process feel simple and trustworthy to first-time users, with a single clear screen for each trade.',
+    role: ['UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
+    technologies: ['TypeScript', 'React', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Drizzle ORM', 'React Native', 'Expo'],
+    focus: ['Escrow flow', 'Trust and safety UX', 'Marketplace'],
     notes: [
       { heading: 'Design challenge', points: ['Making an escrow process feel simple and trustworthy to first-time users.', 'Showing transaction status clearly to both buyer and seller.'] },
       { heading: 'Intended functionality', points: ['Buyer and seller transaction journeys.', 'Funds held until the order is confirmed.', 'Dispute and support paths.'] },
     ],
-    status: 'Concept', thumbnail: '', github: '', liveUrl: '', caseStudyUrl: '',
+    status: 'In development',
+    statusNote: 'In development. The screens below are UI concepts that show the intended design; they are not screenshots of the running application.',
+    shots: [
+      concept('checkscrow', 'landing', 'Landing page', 'desktop', 'Explains the idea in one headline and shows the four stages of a trade, so a new visitor understands escrow before signing up.'),
+      concept('checkscrow', 'dashboard', 'User dashboard', 'desktop', 'A home screen for active trades, funds held in escrow and anything waiting on the user.'),
+      concept('checkscrow', 'trade-room', 'Trade room', 'desktop', 'One screen per trade: a status timeline, both parties, the item, and the actions available right now (confirm delivery or open a dispute).'),
+      concept('checkscrow', 'payment', 'Wallet and payment', 'desktop', 'Wallet balance, recent activity and the choice of payment method when funding a trade.'),
+      concept('checkscrow', 'mobile-trade', 'Mobile trade view', 'mobile', 'The same trade status and actions arranged for a phone, with large tap targets.'),
+    ],
+    github: '', liveUrl: '', caseStudyUrl: '',
   },
   {
     slug: 'jukwaa', name: 'Jukwaa', kind: 'Social platform',
     description: 'A social networking platform project focused on connecting people, encouraging conversations and promoting African-centred culture, technology and community.',
+    intro: 'Jukwaa is a social platform project with an African-centred, global outlook. The interface aims to feel as familiar and modern as any international social network while giving community and culture a central place.',
+    objective: 'Design feeds, profiles and community spaces that encourage meaningful conversation.',
+    role: ['UI/UX design of the feed, profile and community screens.', 'Interface and front-end development.'],
     technologies: [], focus: ['Community', 'Conversation', 'Social UX'],
-    notes: [
-      { heading: 'Design focus', points: ['Interfaces that encourage meaningful conversation.', 'Clear feeds, profiles and community spaces.'] },
+    notes: [{ heading: 'Design focus', points: ['Interfaces that encourage meaningful conversation.', 'Clear feeds, profiles and community spaces.'] }],
+    status: 'In development',
+    statusNote: 'In development. The screens below are UI concepts for the planned interface; they are not screenshots of a working product.',
+    shots: [
+      concept('jukwaa', 'feed', 'Main feed', 'desktop', 'A three-column layout: navigation, a feed with a post composer, and suggested communities.'),
+      concept('jukwaa', 'profile', 'User profile', 'desktop', 'Cover, identity and tabs for posts, replies, media and communities.'),
+      concept('jukwaa', 'create-post', 'Post creation', 'desktop', 'A focused composer with media options and a choice of where to post.'),
+      concept('jukwaa', 'communities', 'Communities and discovery', 'desktop', 'A searchable grid for finding and joining communities.'),
+      concept('jukwaa', 'mobile-feed', 'Mobile feed', 'mobile', 'Feed tabs and a bottom navigation bar for one-handed use.'),
     ],
-    status: 'In development', thumbnail: '', github: '', liveUrl: '', caseStudyUrl: '',
+    github: '', liveUrl: '', caseStudyUrl: '',
   },
   {
     slug: 'aurelia-global', name: 'Aurelia Global', kind: 'Consultancy website',
     description: 'An international consultancy website project focused on education, travel and visa-related services.',
+    intro: 'Aurelia Global is a consultancy website for education, travel and visa services, designed in a deep navy and gold identity.',
+    objective: 'Explain education, travel and visa services in plain language and make booking a consultation easy.',
+    role: ['Brand-led UI/UX design.', 'Responsive website design and development.'],
     technologies: [], focus: ['Service presentation', 'Responsive layout', 'Trust-building design'],
-    notes: [
-      { heading: 'Design focus', points: ['Explaining education, travel and visa services in plain language.', 'A responsive layout that works for visitors on any device.'] },
+    notes: [{ heading: 'Design focus', points: ['Explaining education, travel and visa services in plain language.', 'A responsive layout that works for visitors on any device.'] }],
+    status: 'In development',
+    statusNote: 'In development. The screens below are UI concepts using the navy and gold direction; they are not the finished website.',
+    shots: [
+      concept('aurelia-global', 'home', 'Homepage', 'desktop', 'A clear promise, the three service areas and a prominent consultation button.'),
+      concept('aurelia-global', 'visa', 'Travel and visa services', 'desktop', 'Service cards that let a visitor pick the kind of support they need.'),
+      concept('aurelia-global', 'study', 'Study abroad', 'desktop', 'A four-step path from choosing a course to arrival, with a short enquiry panel.'),
+      concept('aurelia-global', 'destinations', 'Destinations', 'desktop', 'Country guides in a consistent card layout.'),
+      concept('aurelia-global', 'consultation', 'Consultation', 'desktop', 'A short form and contact details for booking a consultation.'),
     ],
-    status: 'Concept', thumbnail: '', github: '', liveUrl: '', caseStudyUrl: '',
+    github: '', liveUrl: '', caseStudyUrl: '',
   },
   {
     slug: 'voicepilot-ai', name: 'VoicePilot AI', kind: 'AI desktop assistant',
-    description: 'An AI-powered desktop assistant concept exploring voice interaction, productivity and communication workflows.',
+    description: 'An AI-powered desktop assistant in development, exploring natural voice interaction, productivity and intelligent communication workflows.',
+    intro: 'VoicePilot AI is a desktop assistant in development. The interface explores how voice can fit into everyday desktop work, with clear feedback while the assistant listens.',
+    objective: 'Give users obvious feedback about what the assistant is hearing, doing and saying, with simple controls.',
+    role: ['UI/UX design of the desktop interface.', 'Interface and application development.'],
     technologies: [], focus: ['Voice interaction', 'Productivity', 'Communication workflows'],
-    notes: [
-      { heading: 'Exploration', points: ['How voice commands fit into everyday desktop work.', 'Giving users clear feedback while the assistant listens and acts.'] },
+    notes: [{ heading: 'Exploration', points: ['How voice commands fit into everyday desktop work.', 'Giving users clear feedback while the assistant listens and acts.'] }],
+    status: 'In development',
+    statusNote: 'In development. The screens below are UI concepts; the features they show are not claimed to be working yet.',
+    shots: [
+      concept('voicepilot-ai', 'dashboard', 'Desktop dashboard', 'desktop', 'Assistant status, quick actions and recent sessions in one place.'),
+      concept('voicepilot-ai', 'assistant', 'Voice assistant', 'desktop', 'A listening state with a live waveform and transcript area.'),
+      concept('voicepilot-ai', 'conversation', 'Conversation', 'desktop', 'A chat view where the user can speak or type.'),
+      concept('voicepilot-ai', 'call-controls', 'Call controls', 'desktop', 'Mute, hold, notes and end-call controls beside a live notes panel.'),
+      concept('voicepilot-ai', 'settings', 'Voice settings', 'desktop', 'Voice choice, microphone sensitivity and a few toggles.'),
     ],
-    status: 'In development', thumbnail: '', github: '', liveUrl: '', caseStudyUrl: '',
+    github: '', liveUrl: '', caseStudyUrl: '',
   },
 ];
 
