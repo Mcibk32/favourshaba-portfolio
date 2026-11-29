@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react';
-import { site } from '@/data/site';
+import Link from 'next/link';
+import { projects, site } from '@/data/site';
 import { GithubIcon } from './Icons';
 
 function DesignToCode() {
@@ -51,8 +52,13 @@ export default function Hero() {
           <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: '.25s' }}>
             <a href="#projects" className="btn btn-primary">Explore My Work <ArrowDown size={16} aria-hidden /></a>
             <a href="#contact" className="btn btn-ghost">Let&apos;s Work Together</a>
+            {site.email && <a href={`mailto:${site.email}`} className="btn btn-ghost">Email me</a>}
           </div>
-          <div className="rise mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-mist" style={{ animationDelay: '.35s' }}>
+          <p className="rise mt-10 text-sm text-mist" style={{ animationDelay: '.3s' }}>Currently building</p>
+          <ul className="rise mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.32s' }} aria-label="Projects I am building">
+            {projects.map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`} className="chip !text-white/90 transition-colors hover:!border-mint/60 hover:!text-mint">{p.name}</Link></li>)}
+          </ul>
+          <div className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-mist" style={{ animationDelay: '.35s' }}>
             <ul className="flex flex-wrap gap-2" aria-label="Core technologies">
               {['React', 'Next.js', 'TypeScript', 'Flutter', 'React Native'].map((t) => <li key={t} className="chip">{t}</li>)}
             </ul>

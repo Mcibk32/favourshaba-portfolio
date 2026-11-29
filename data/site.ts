@@ -82,9 +82,17 @@ export interface Project {
   name: string;
   kind: string;
   description: string;
+  /** Your title on this project, shown on the card and page. */
+  roleTitle: string;
   intro: string;
+  /** The problem the project responds to (keep factual; no invented statistics). */
+  problem: string;
+  /** Where the product is heading. */
+  vision: string;
   objective: string;
   role: string[];
+  featuresHeading: string;
+  features: string[];
   /** Technologies ACTUALLY used. Leave empty until confirmed — nothing is shown when empty. */
   technologies: string[];
   /** Descriptive focus areas (not technologies). */
@@ -101,10 +109,23 @@ export interface Project {
   caseStudyUrl: string;
 }
 
-const concept = (slug: string, id: string, title: string, device: 'desktop' | 'mobile', explains: string): Shot => ({
-  id, title, explains, device, image: '',
-  alt: `UI concept: ${title} screen for ${slug.replace('-', ' ')}. A design exploration, not a screenshot of working software.`,
-});
+/**
+ * Real screenshots you have added to /public/projects/<slug>/<shot-id>.webp.
+ * Add the key here (e.g. 'checkscrow/dashboard') once the file exists and that shot switches from "UI Concept" to "Screenshot".
+ */
+const available = new Set<string>([]);
+
+const names: Record<string, string> = { checkscrow: 'Checkscrow', jukwaa: 'Jukwaa', 'aurelia-global': 'Aurelia Global', 'voicepilot-ai': 'VoicePilot AI' };
+
+const concept = (slug: string, id: string, title: string, device: 'desktop' | 'mobile', explains: string): Shot => {
+  const key = `${slug}/${id}`;
+  const real = available.has(key);
+  return {
+    id, title, explains, device,
+    image: real ? `/projects/${key}.webp` : '',
+    alt: real ? `Screenshot of the ${title.toLowerCase()} screen in ${names[slug]}.` : `UI concept of the ${title.toLowerCase()} screen for ${names[slug]}. A design exploration, not a screenshot of working software.`,
+  };
+};
 
 // TODO: confirm each `status` is accurate before publishing.
 export const projects: Project[] = [
@@ -113,7 +134,12 @@ export const projects: Project[] = [
     description: 'A Nigerian escrow and marketplace platform designed to support safer transactions between buyers and sellers, with web and mobile apps in development.',
     intro: 'Checkscrow is an escrow platform for buyers and sellers in Nigeria. A trade holds the buyer’s payment until the order is confirmed, so both sides can see what has happened and what comes next.',
     objective: 'Make an escrow process feel simple and trustworthy to first-time users, with a single clear screen for each trade.',
-    role: ['UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
+    roleTitle: 'Founder & Full-Stack Developer',
+    problem: 'Buying and selling online often depends on trust between people who have never met. Paying first leaves the buyer exposed, and delivering first leaves the seller exposed.',
+    vision: 'One clear trade room per transaction: payment is held until the buyer confirms the order, both sides see the same status, and support and dispute paths are built in. Web and mobile apps share one backend.',
+    featuresHeading: 'Key features',
+    features: ['Escrow trades with a clear status timeline for buyer and seller', 'A wallet and payment funding through payment providers', 'Identity verification for users', 'Dispute and support paths', 'An admin workspace for staff', 'A companion mobile app'],
+    role: ['Founded the project and lead its product direction.', 'UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
     technologies: ['TypeScript', 'React', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Drizzle ORM', 'React Native', 'Expo'],
     focus: ['Escrow flow', 'Trust and safety UX', 'Marketplace'],
     notes: [
@@ -136,7 +162,12 @@ export const projects: Project[] = [
     description: 'A social networking platform project focused on connecting people, encouraging conversations and promoting African-centred culture, technology and community.',
     intro: 'Jukwaa is a social platform project with an African-centred, global outlook. The interface aims to feel as familiar and modern as any international social network while giving community and culture a central place.',
     objective: 'Design feeds, profiles and community spaces that encourage meaningful conversation.',
-    role: ['UI/UX design of the feed, profile and community screens.', 'Interface and front-end development.'],
+    roleTitle: 'Founder & Product Developer',
+    problem: 'Most large social platforms are built for a global audience. Jukwaa explores a space where African culture, technology and community are first-class, without losing the familiar feel of a modern social network.',
+    vision: 'A modern social platform with an African-centred identity and a global outlook, built around conversation, communities and discovery.',
+    featuresHeading: 'Planned features',
+    features: ['A main feed with a post composer', 'User profiles', 'Communities and discovery', 'A mobile-friendly feed experience'],
+    role: ['Founded the project and lead its product direction.', 'UI/UX design of the feed, profile and community screens.', 'Interface and front-end development.'],
     technologies: [], focus: ['Community', 'Conversation', 'Social UX'],
     notes: [{ heading: 'Design focus', points: ['Interfaces that encourage meaningful conversation.', 'Clear feeds, profiles and community spaces.'] }],
     status: 'In development',
@@ -155,7 +186,12 @@ export const projects: Project[] = [
     description: 'An international consultancy website project focused on education, travel and visa-related services.',
     intro: 'Aurelia Global is a consultancy website for education, travel and visa services, designed in a deep navy and gold identity.',
     objective: 'Explain education, travel and visa services in plain language and make booking a consultation easy.',
-    role: ['Brand-led UI/UX design.', 'Responsive website design and development.'],
+    roleTitle: 'Founder & Digital Product Lead',
+    problem: 'Planning study abroad, travel or a visa application can mean scattered, confusing information and unclear next steps.',
+    vision: 'A clear, trustworthy consultancy website that explains education, travel and visa services in plain language and makes booking a consultation easy.',
+    featuresHeading: 'Planned features',
+    features: ['A homepage that explains the three service areas', 'Travel and visa service pages', 'A study abroad section', 'Destination guides', 'A consultation request form'],
+    role: ['Founded the project and lead its digital product direction.', 'Brand-led UI/UX design.', 'Responsive website design and development.'],
     technologies: [], focus: ['Service presentation', 'Responsive layout', 'Trust-building design'],
     notes: [{ heading: 'Design focus', points: ['Explaining education, travel and visa services in plain language.', 'A responsive layout that works for visitors on any device.'] }],
     status: 'In development',
@@ -174,7 +210,12 @@ export const projects: Project[] = [
     description: 'An AI-powered desktop assistant in development, exploring natural voice interaction, productivity and intelligent communication workflows.',
     intro: 'VoicePilot AI is a desktop assistant in development. The interface explores how voice can fit into everyday desktop work, with clear feedback while the assistant listens.',
     objective: 'Give users obvious feedback about what the assistant is hearing, doing and saying, with simple controls.',
-    role: ['UI/UX design of the desktop interface.', 'Interface and application development.'],
+    roleTitle: 'Creator & Product Developer',
+    problem: 'Desktop work means constant switching between tools. Voice could reduce that friction, but only if the user can always see what the assistant is hearing and doing.',
+    vision: 'A desktop assistant with natural voice interaction, clear listening feedback and simple controls, exploring productivity and communication workflows.',
+    featuresHeading: 'Planned features',
+    features: ['A dashboard with assistant status and quick actions', 'A voice assistant view with live feedback', 'Spoken and typed conversation', 'Call controls', 'Voice and microphone settings'],
+    role: ['Created the project and lead its product development.', 'UI/UX design of the desktop interface.', 'Interface and application development.'],
     technologies: [], focus: ['Voice interaction', 'Productivity', 'Communication workflows'],
     notes: [{ heading: 'Exploration', points: ['How voice commands fit into everyday desktop work.', 'Giving users clear feedback while the assistant listens and acts.'] }],
     status: 'In development',
