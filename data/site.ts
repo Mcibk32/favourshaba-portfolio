@@ -270,6 +270,18 @@ export const workProcess = [
 ];
 
 
+export interface WhyMeItem { title: string; text: string }
+
+/** "Why Work With Me" points. Keep each one factual and backed by real work: no invented achievements. */
+export const whyMe: WhyMeItem[] = [
+  { title: 'Design and development thinking', text: 'One person who can plan the interface and build it, so nothing gets lost between design and code.' },
+  { title: 'Responsive, user-focused interfaces', text: 'Layouts that work from small phones to large monitors.' },
+  { title: 'Modern web technologies', text: 'React, Next.js, TypeScript, Tailwind CSS, Node.js and PostgreSQL.' },
+  { title: 'Mobile-ready products', text: 'Web and Android from one codebase with Capacitor, and one API serving both.' },
+  { title: 'Attention to usability', text: 'Clear navigation, readable type and accessible interactions.' },
+  { title: 'Practical business focus', text: 'Features chosen to solve a real problem, not to pad a list.' },
+];
+
 /**
  * Verified milestones taken from public GitHub history (github.com/Mcibk32). Dates are commit dates.
  * Add more here as you publish work.
