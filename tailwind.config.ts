@@ -5,7 +5,7 @@ const config: Config = {
     extend: {
       colors: {
         ink: '#0A101F', panel: '#111B2E', raise: '#16223A', line: '#1F2B45',
-        mist: '#9AA7BD', mint: { DEFAULT: '#5EEAC0', dim: '#2FBF95' },
+        mist: '#9AA7BD', accent: { DEFAULT: '#6BA6FF', dim: '#3F7FE0' },
       },
       fontFamily: {
         display: ['"Bricolage Grotesque Variable"', 'system-ui', 'sans-serif'],

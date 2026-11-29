@@ -27,13 +27,13 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
       <nav aria-label="Main" className="container-x flex h-16 items-center justify-between">
         <a href={`${prefix}#home`} className="font-display text-lg font-semibold tracking-tight" aria-label={`${site.name} — home`}>
-          Favour<span className="text-mint">.</span>Shaba
+          Favour<span className="text-accent">.</span>Shaba
         </a>
         <ul className="hidden items-center gap-1 lg:flex">
           {nav.filter((n) => n.href !== '#home' || true).map((n) => (
             <li key={n.href}>
               <a href={prefix + n.href} aria-current={active === n.href ? 'true' : undefined}
-                className={`rounded-lg px-3 py-2 text-sm transition-colors hover:text-white ${active === n.href ? 'text-mint' : 'text-mist'}`}>
+                className={`rounded-lg px-3 py-2 text-sm transition-colors hover:text-white ${active === n.href ? 'text-accent' : 'text-mist'}`}>
                 {n.label}
               </a>
             </li>
@@ -52,7 +52,7 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
           <ul className="container-x flex flex-col py-3">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={prefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-mint' : 'text-white'}`}>{n.label}</a>
+                <a href={prefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-accent' : 'text-white'}`}>{n.label}</a>
               </li>
             ))}
             <li className="pt-2"><a href={`${prefix}#contact`} onClick={() => setOpen(false)} className="btn btn-primary w-full">Let&apos;s Talk</a></li>
