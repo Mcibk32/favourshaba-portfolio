@@ -1,10 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "favourshaba-portfolio",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-27",
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
-  "previews": {}
+  "observability": { "enabled": true }
 }
