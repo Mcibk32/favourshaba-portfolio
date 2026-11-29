@@ -53,18 +53,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <Nav prefix="/" current="#projects" />
       <main id="main" className="pb-24 pt-28">
         <div className="container-x">
-          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-mist hover:text-mint"><ArrowLeft size={16} aria-hidden />All projects</Link>
+          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-mist hover:text-accent"><ArrowLeft size={16} aria-hidden />All projects</Link>
           <header className="mt-6 max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{p.name}</h1>
-              <span className="chip !border-mint/40 !text-mint">{p.status}</span>
+              <span className="chip !border-accent/40 !text-accent">{p.status}</span>
             </div>
             <p className="mt-2 text-mist">{p.kind} · <span className="text-white/90">{p.roleTitle}</span></p>
             <h2 className="sr-only">Project overview</h2>
             <p className="mt-5 text-lg leading-relaxed text-mist">{p.intro}</p>
           </header>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
             <section className="card p-6" aria-labelledby="problem"><h2 id="problem" className="font-display text-xl font-semibold">The problem</h2><p className="mt-3 leading-relaxed text-mist">{p.problem}</p></section>
             <section className="card p-6" aria-labelledby="vision"><h2 id="vision" className="font-display text-xl font-semibold">Product vision</h2><p className="mt-3 leading-relaxed text-mist">{p.vision}</p></section>
           </div>
@@ -77,13 +77,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="mt-6"><Gallery slug={p.slug} shots={p.shots} /></div>
           </section>
 
-          <div className="mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <div className="space-y-12">
               <section aria-labelledby="objective"><H id="objective">Objective</H><p className="mt-3 leading-relaxed text-mist">{p.objective}</p></section>
               {p.workDone.length > 0 && <section aria-labelledby="done"><H id="done">Development work so far</H>
                 <ul className="mt-4 list-disc space-y-1.5 pl-5 text-mist">{p.workDone.map((w) => <li key={w}>{w}</li>)}</ul></section>}
               <section aria-labelledby="features"><H id="features">{p.featuresHeading}</H>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="card flex gap-3 p-4 text-sm leading-relaxed text-mist"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />{f}</li>)}</ul>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="card flex gap-3 p-4 text-sm leading-relaxed text-mist"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{f}</li>)}</ul>
                 {p.status !== 'Completed' && <p className="mt-3 text-sm text-mist">This project is {p.status.toLowerCase()}, so features are at different stages and may change.</p>}
               </section>
               {p.decisions.length > 0 && <section aria-labelledby="decisions"><H id="decisions">{p.decisionsHeading}</H>
@@ -92,12 +92,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <ul className="mt-4 space-y-3">{p.challenges.map((c) => <li key={c.title} className="card p-4"><p className="font-medium">{c.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{c.text}</p></li>)}</ul></section>}
               <section aria-labelledby="walk"><H id="walk">Interface walkthrough</H>
                 <ol className="mt-4 space-y-4">{p.shots.map((s, n) => (
-                  <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint/15 text-sm font-semibold text-mint">{n + 1}</span><div><p className="font-medium">{s.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{s.explains}</p></div></li>
+                  <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">{n + 1}</span><div><p className="font-medium">{s.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{s.explains}</p></div></li>
                 ))}</ol>
               </section>
             </div>
             <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-              <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">Current status</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-mint">{p.status}.</span> {p.statusNote.replace(/^(In development|Concept)\.\s*/, '')}</p></section>
+              <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">Current status</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-accent">{p.status}.</span> {p.statusNote.replace(/^(In development|Concept)\.\s*/, '')}</p></section>
               <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">My role</h2><p className="mt-1 text-sm font-medium text-white/90">{p.roleTitle}</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{r}</li>)}</ul></section>
               <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? p.techLabel : 'Focus areas'}</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}</ul>
@@ -105,9 +105,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <section className="card p-5" aria-labelledby="links"><h2 id="links" className="font-display text-lg font-semibold">Links</h2>
                 {p.github || p.liveUrl || p.caseStudyUrl ? (
                   <div className="mt-3 flex flex-col gap-2 text-sm">
-                    {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-mint"><ExternalLink size={16} aria-hidden />View live project</a>}
-                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-mint"><GithubIcon className="h-4 w-4" />GitHub repository</a>}
-                    {p.caseStudyUrl && <a href={p.caseStudyUrl} className="inline-flex items-center gap-2 text-mist hover:text-mint"><FileText size={16} aria-hidden />Case study</a>}
+                    {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><ExternalLink size={16} aria-hidden />View live project</a>}
+                    {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><GithubIcon className="h-4 w-4" />GitHub repository</a>}
+                    {p.caseStudyUrl && <a href={p.caseStudyUrl} className="inline-flex items-center gap-2 text-mist hover:text-accent"><FileText size={16} aria-hidden />Case study</a>}
                   </div>
                 ) : <p className="mt-2 text-sm text-mist">No public links yet. They will appear here when available.</p>}
               </section>
@@ -120,8 +120,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </section>
 
           <nav aria-label="Other projects" className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-            <Link href={`/projects/${prev.slug}/`} className="card flex items-center gap-3 p-4 transition-colors hover:border-mint/50"><ArrowLeft size={18} className="text-mint" aria-hidden /><span><span className="block text-xs text-mist">Previous project</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
-            <Link href={`/projects/${next.slug}/`} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-mint/50"><span><span className="block text-xs text-mist">Next project</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-mint" aria-hidden /></Link>
+            <Link href={`/projects/${prev.slug}/`} className="card flex items-center gap-3 p-4 transition-colors hover:border-accent/50"><ArrowLeft size={18} className="text-accent" aria-hidden /><span><span className="block text-xs text-mist">Previous project</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
+            <Link href={`/projects/${next.slug}/`} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-accent/50"><span><span className="block text-xs text-mist">Next project</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-accent" aria-hidden /></Link>
           </nav>
         </div>
       </main>

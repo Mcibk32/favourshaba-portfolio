@@ -4,7 +4,7 @@
  */
 export const site = {
   name: 'Favour Shaba',
-  title: 'Full-Stack Developer | Mobile App Developer | UI/UX Designer',
+  title: 'Software Developer | Technology Entrepreneur | Digital Product Builder',
   location: 'Istanbul, Türkiye',
   domain: 'https://www.favourshaba.dev',
   email: 'contactme@favourshaba.dev',
@@ -12,50 +12,64 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/favourshaba/',
   // Set to false to hide the availability badge in the hero.
   showAvailability: true,
+  portraitAlt: 'Portrait of Favour Shaba, wearing a navy-blue collared shirt.',
   availabilityText: 'Open to freelance projects and remote roles',
-  seoTitle: 'Favour Shaba | Full-Stack, React & Next.js Developer',
+  seoTitle: 'Favour Shaba | Software Developer & Digital Product Builder',
   seoDescription:
-    'Full-Stack Developer building websites, web applications and mobile apps with React, Next.js, TypeScript and Node.js. UI/UX design for startups and businesses.',
+    'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.',
 };
 
 export const nav = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
-  { label: 'UI/UX Design', href: '#design' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ];
 
+/**
+ * Skills shown publicly. Each item is supported by public code (github.com/Mcibk32) or by the
+ * stacks you listed for your own projects. Unverified items are kept in `skillsPendingVerification`
+ * and are NOT displayed until you confirm them.
+ */
 export const skillGroups = [
-  { title: 'Frontend Development', icon: 'code', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Responsive web design'] },
-  { title: 'Backend Development', icon: 'server', items: ['Node.js', 'Express.js', 'REST API development', 'Payment integration', 'Webhook handling'] },
-  { title: 'Mobile Development', icon: 'phone', items: ['React Native', 'Expo', 'Flutter', 'Java'] },
-  { title: 'UI/UX Design', icon: 'pen', items: ['User Interface Design', 'User Experience Design', 'Wireframing', 'Prototyping', 'Design Systems'] },
-  { title: 'Databases and APIs', icon: 'database', items: ['PostgreSQL', 'Drizzle ORM', 'Database design', 'REST APIs'] },
-  { title: 'Development Tools', icon: 'git', items: ['Git', 'GitHub'] },
+  { title: 'Frontend Development', icon: 'code', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vite', 'Responsive web design'] },
+  { title: 'Backend Development', icon: 'server', items: ['Node.js', 'Express', 'REST API design', 'Authentication (Clerk, JWT)', 'Payment integration (Paystack)', 'Webhook handling', 'Rate limiting and security headers'] },
+  { title: 'Programming Languages', icon: 'code', items: ['TypeScript', 'JavaScript', 'SQL'] },
+  { title: 'Databases', icon: 'database', items: ['PostgreSQL', 'Relational schema design', 'Drizzle ORM'] },
+  { title: 'Frameworks and Libraries', icon: 'layers', items: ['React', 'Next.js', 'Express', 'Tailwind CSS', 'Capacitor', 'Clerk'] },
+  { title: 'Mobile', icon: 'phone', items: ['Capacitor (Android)', 'React Native', 'Expo'] },
+  { title: 'Cloud and Deployment', icon: 'globe', items: ['Railway', 'Cloudflare (DNS and email routing)', 'Git-based deployment'] },
+  { title: 'Development Tools', icon: 'git', items: ['Git', 'GitHub', 'npm', 'Vite'] },
+  { title: 'Software Architecture', icon: 'layers', items: ['Client and API separation', 'One API for web and mobile', 'Role-based admin access', 'Audit and activity logging', 'Payment webhooks'] },
 ] as const;
+
+/** Technologies you can currently learn: add real items here and a "Currently learning" block appears. */
+export const learning: string[] = [];
+
+/** Previously listed but NOT backed by any public code, so hidden until you confirm them. */
+export const skillsPendingVerification = ['Flutter', 'Java', 'Bootstrap', 'Turborepo', 'pnpm workspaces', 'Tauri'];
 
 export const services = [
   { icon: 'globe', title: 'Website Development', project: 'aurelia-global',
-    text: 'Responsive business websites, personal websites, corporate websites and landing pages.',
+    text: 'Fast, responsive websites and landing pages built with React and Next.js.',
     benefit: 'A professional online presence that works on every device.' },
   { icon: 'layers', title: 'Web Application Development', project: 'checkscrow',
-    text: 'Interactive web applications with Node.js and PostgreSQL back ends, business platforms and custom digital solutions.',
+    text: 'Interactive web applications with Node.js and PostgreSQL back ends: accounts, payments, dashboards and workflows.',
     benefit: 'Software shaped around how your business actually works.' },
-  { icon: 'phone', title: 'Mobile Application Development', project: 'checkscrow',
-    text: 'Cross-platform mobile applications using Flutter and React Native, with Java included where appropriate.',
-    benefit: 'One product reaching users on both major platforms.' },
-  { icon: 'pen', title: 'UI/UX Design', project: 'jukwaa',
-    text: 'User research-informed interface planning, wireframes, prototypes and polished user interfaces.',
-    benefit: 'Interfaces people understand quickly and enjoy using.' },
-  { icon: 'dash', title: 'Admin Dashboard Development', project: 'checkscrow',
-    text: 'Functional dashboards and management interfaces for businesses.',
-    benefit: 'Clear control over your data and daily operations.' },
-  { icon: 'wrench', title: 'Website Improvement and Maintenance', project: '',
-    text: 'Fixing issues, improving performance, updating interfaces and adding new functionality.',
-    benefit: 'An existing product that keeps getting better.' },
+  { icon: 'server', title: 'Software Product Development', project: 'checkscrow',
+    text: 'From product idea to a working system: interface, API, database and deployment, built and iterated in stages.',
+    benefit: 'One person accountable for the whole product, end to end.' },
+  { icon: 'dash', title: 'Business Website Development', project: '',
+    text: 'Clear, trustworthy websites that present your services, answer common questions and make it easy to get in touch.',
+    benefit: 'Visitors understand what you offer and how to reach you.' },
+  { icon: 'pen', title: 'UI Implementation', project: 'jukwaa',
+    text: 'Turning designs and wireframes into accessible, pixel-careful interfaces with Tailwind CSS and React.',
+    benefit: 'Designs that survive the move into real code.' },
+  { icon: 'wrench', title: 'Technical Consulting', project: '',
+    text: 'Practical advice on architecture, technology choices and delivery for early-stage digital products.',
+    benefit: 'Sound technical decisions before money is spent on code.' },
 ] as const;
 
 export type ProjectStatus = 'Concept' | 'In development' | 'Completed' | 'Private';
@@ -142,13 +156,13 @@ export const projects: Project[] = [
     featuresHeading: 'Key features',
     features: ['Escrow trades with a clear status timeline for buyer and seller', 'A wallet and payment funding through payment providers', 'Identity verification for users', 'Dispute and support paths', 'An admin workspace for staff', 'A companion mobile app'],
     role: ['Founded the project and lead its product direction.', 'UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
-    technologies: ["TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Paystack", "React Native", "Expo"],
+    technologies: ["TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Clerk", "Capacitor", "Drizzle ORM", "Paystack", "React Native", "Expo"],
     focus: ['Escrow flow', 'Trust and safety UX', 'Marketplace'],
     techLabel: "Technologies used",
     decisionsHeading: "Important development decisions",
     decisions: [{"title": "Escrow funds kept separate from business funds", "text": "The payment design separates money held in escrow from the business’s own funds, so funds held for a trade are accounted for on their own."}, {"title": "Every trade and payment tracked in the database", "text": "Transaction records are designed so the state of each trade and payment can be traced from start to finish."}, {"title": "Payment events handled through webhooks", "text": "Payment-provider (Paystack) events are processed on the server through webhook handling."}, {"title": "One trade, one screen", "text": "Each trade has a single trade room showing its status, both parties and the actions available."}, {"title": "One back end for web and mobile", "text": "The web app and the Expo mobile app are designed to use the same back-end API."}],
     challenges: [{"title": "A reliable payment and escrow architecture", "text": "Making payments, transaction tracking, payment-provider integration, webhook handling and the separation of business and escrow funds work together reliably. This is the core engineering challenge of the project and it is still being developed."}],
-    workDone: ["Payment-provider (Paystack) integration and webhook handling", "Database design with PostgreSQL and Drizzle ORM", "Transaction tracking", "A REST API back end in Node.js and Express", "Web and mobile (Expo) app development"],
+    workDone: ["Payment-provider (Paystack) integration and webhook handling", "Database design with PostgreSQL and Drizzle ORM", "Transaction tracking", "A REST API back end in Node.js and Express", "Web and mobile (Expo) app development", "Clerk authentication with JWT-secured sessions and a separate manual-login path", "Wallet, deposits, withdrawals to resolved bank accounts and KYC status endpoints", "Full escrow lifecycle in the API: create, fund, deliver, confirm, cancel and dispute, with in-trade chat", "Admin endpoints for user status and roles, plus activity and audit logging", "Security hardening: Helmet, rate limiting and a production rule that forbids the local database fallback", "Android packaging with Capacitor (public repository: checkscrow-android), with more than 60 API routes in the server"],
     status: 'In development',
     statusNote: 'In development. The screens below are UI concepts that show the intended design; they are not screenshots of the running application. The payment and escrow functionality described here is part of ongoing development and should not be read as a launched product.',
     shots: [
@@ -158,7 +172,7 @@ export const projects: Project[] = [
       concept('checkscrow', 'payment', 'Wallet and payment', 'desktop', 'Wallet balance, recent activity and the choice of payment method when funding a trade.'),
       concept('checkscrow', 'mobile-trade', 'Mobile trade view', 'mobile', 'The same trade status and actions arranged for a phone, with large tap targets.'),
     ],
-    github: '', liveUrl: '', caseStudyUrl: '',
+    github: 'https://github.com/Mcibk32/checkscrow-android', liveUrl: '', caseStudyUrl: '',
   },
   {
     slug: 'jukwaa', name: 'Jukwaa', kind: 'Social platform',
@@ -255,11 +269,22 @@ export const workProcess = [
   { title: 'Delivery', text: 'Deploy the completed solution.' },
 ];
 
-export const whyMe = [
-  { title: 'Design and development thinking', text: 'One person who can plan the interface and build it, so nothing gets lost between design and code.' },
-  { title: 'Responsive, user-focused interfaces', text: 'Layouts that work from small phones to large monitors.' },
-  { title: 'Modern web technologies', text: 'React, Next.js, TypeScript, Tailwind CSS, Node.js and PostgreSQL.' },
-  { title: 'Cross-platform mobile', text: 'Flutter and React Native for iOS and Android.' },
-  { title: 'Attention to usability', text: 'Clear navigation, readable type and accessible interactions.' },
-  { title: 'Practical business focus', text: 'Features chosen to solve a real problem, not to pad a list.' },
+
+/**
+ * Verified milestones taken from public GitHub history (github.com/Mcibk32). Dates are commit dates.
+ * Add more here as you publish work.
+ */
+export const journey = [
+  { date: 'March 2026', title: 'Published an ebook landing site', text: 'First public repository on GitHub: a single-page site for an ebook.', href: 'https://github.com/Mcibk32/Ebook' },
+  { date: 'August 2026', title: 'Began the Checkscrow Android and API codebase', text: 'Built an Express and PostgreSQL back end with Clerk authentication and Paystack payment services, packaged for Android with Capacitor.', href: 'https://github.com/Mcibk32/checkscrow-android' },
+  { date: 'November 2026', title: 'Built this portfolio', text: 'Designed and built this site with Next.js, TypeScript and Tailwind CSS. The source is public on GitHub.', href: 'https://github.com/Mcibk32/favourshaba-portfolio' },
 ];
+
+export interface Role { title: string; organisation: string; period: string; summary: string }
+/**
+ * FORMAL EXPERIENCE: PLACEHOLDER.
+ * Add real roles, education or certifications here, e.g.
+ * { title: 'Job title', organisation: 'Company', period: '2024 – 2025', summary: 'What you did.' }
+ * Nothing is invented. While this list is empty, no formal roles are shown on the live site.
+ */
+export const experience: Role[] = [];

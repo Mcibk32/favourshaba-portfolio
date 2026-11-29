@@ -13,7 +13,7 @@ export default function ShotView({ slug, shot, priority = false, badge = true }:
       ) : (
         <ConceptScreen slug={slug} id={shot.id} device={shot.device} label={shot.alt} />
       )}
-      {badge && <span className={`absolute right-2.5 top-2.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${real ? 'border-mint/60 bg-ink/90 text-mint' : 'tag-concept border-dashed bg-ink/90'}`}>{real ? 'Screenshot' : 'UI Concept'}</span>}
+      {badge && <span className={`absolute right-2.5 top-2.5 rounded-md border px-2 py-0.5 text-[11px] font-medium ${real ? 'border-accent/60 bg-ink/90 text-accent' : 'tag-concept border-dashed bg-ink/90'}`}>{real ? 'Screenshot' : 'UI Concept'}</span>}
     </div>
   );
 }

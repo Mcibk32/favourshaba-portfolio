@@ -1,62 +1,56 @@
 # Favour Shaba — Portfolio
 
-Next.js (static export) + React + TypeScript + Tailwind CSS + Lucide. Free to host on Cloudflare Pages.
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS. Runs as a normal Node server on **Railway**
+(`next build` then `next start`). A server is required for the contact form API (`/api/contact`).
 
 ## Run locally
-```
-npm install
-npm run dev        # http://localhost:3000
-npm run typecheck
-npm run build      # writes the static site to ./out
-```
+    npm install
+    cp .env.example .env.local      # fill in the contact-form values (optional for browsing)
+    npm run dev                     # http://localhost:3000
+    npm run typecheck
+    npm run build && npm start      # production mode
 
-## Edit your details (one file: `data/site.ts`)
-- `email` — **required**: add your real address. Until then the contact form is disabled and says so.
-- `linkedin` — add your URL; LinkedIn links stay hidden while empty.
-- `showAvailability` / `availabilityText` — hero badge.
-- `skillGroups`, `services`, `process`, `whyMe` — content lists.
+## Where to edit content: `data/site.ts`
+Name, email, LinkedIn, skills, services, projects, journey and `experience` all live there.
+Empty strings and empty lists are hidden automatically. Nothing is invented: add only what is true.
+- `experience`: formal roles, education, certifications (currently empty, so none are shown).
+- `learning`: technologies you are currently learning (empty = block hidden).
+- `skillsPendingVerification`: previously listed skills with no public code; NOT shown until you move them into `skillGroups`.
+- `projects[].technologies`: only stacks you have verified. `projects[].github` / `liveUrl`: only links that exist.
 
-## Add or update a project (`projects` in `data/site.ts`)
-1. Copy an existing entry and give it a unique `slug`.
-2. Fill `technologies` only with tools you actually used (empty = hidden, focus tags show instead).
-3. Set `status` honestly: `Concept`, `In development`, `Completed` or `Private`.
-4. Add `github`, `liveUrl`, `caseStudyUrl` only if they exist. Empty links are hidden.
-5. Interface previews: see `SCREENSHOTS.md`. Each shot is a labelled **UI Concept** until its real screenshot exists; add the file to `public/projects/<slug>/<shot-id>.webp` and add `'<slug>/<shot-id>'` to the `available` set in `data/site.ts`.
-6. Every project also gets its own page at `/projects/<slug>/` (static, included in the sitemap).
+## Contact form (server-side, no mailto)
+`POST /api/contact` validates input, blocks spam (hidden honeypot field, minimum fill time, per-IP rate limit
+of 5/hour, optional Cloudflare Turnstile) and sends the email through the **Resend** HTTP API. Keys stay on the server.
 
-## Deploy to GitHub
-```
-git add . && git commit -m "Initial portfolio"
-git branch -M main
-git remote add origin https://github.com/Mcibk32/<repo-name>.git
-git push -u origin main
-```
+Variables (see `.env.example`):
+| Variable | Required | Purpose |
+|---|---|---|
+| `RESEND_API_KEY` | yes | Resend API key (server only) |
+| `CONTACT_TO_EMAIL` | yes | Inbox that receives enquiries |
+| `CONTACT_FROM_EMAIL` | yes | Sender on a domain verified in Resend, e.g. `Portfolio <noreply@favourshaba.dev>` |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | no | Turnstile site key (public; set before the build) |
+| `TURNSTILE_SECRET_KEY` | no | Turnstile secret (server only) |
+| `ALLOWED_ORIGINS` | no | Comma-separated origins allowed to post, e.g. `https://www.favourshaba.dev` |
 
-## Cloudflare Pages (free)
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-2. Framework preset: Next.js (Static HTML Export). Build command: `npx next build`. Output directory: `out`.
-3. Environment variable (if asked): `NODE_VERSION` = `22`.
-4. Deploy. Then Custom domains → add `favourshaba.dev`.
+If the three required variables are missing the form shows a friendly error and no email is sent.
 
-## GoDaddy DNS for favourshaba.dev
-Easiest: Cloudflare gives you two nameservers when you add the domain.
-1. Cloudflare → Add a site → `favourshaba.dev` → Free plan.
-2. GoDaddy → My Products → Domain → DNS → Nameservers → Change → Enter my own nameservers → paste Cloudflare's two.
-3. Wait for propagation (minutes to a few hours). Cloudflare Pages then issues HTTPS automatically.
-Alternative without moving nameservers: add a CNAME `www` → `<project>.pages.dev` at GoDaddy; the bare domain needs Cloudflare nameservers.
+## Deploy on Railway (existing setup)
+1. Push to GitHub (see below). Railway redeploys the connected service on each push to the tracked branch.
+2. Railway → your service → **Variables**: add the variables above. Do not overwrite variables already in production.
+3. Settings: build command `npm run build`, start command `npm start` (Railway detects both). Node 20+.
+4. Settings → Networking: keep your existing custom domains. Add `www.favourshaba.dev` as the primary domain; the app already
+   redirects the bare `favourshaba.dev` to `https://www.favourshaba.dev` (permanent), so only one version is indexed.
+5. DNS is untouched by this project; use the records Railway shows for each domain.
 
-## Contact form setup (hosted form, no email app needed)
-The form uses [Web3Forms](https://web3forms.com) and optional [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/). Until the keys exist, it falls back to opening the visitor's email app.
-1. Web3Forms: create a free access key for `contactme@favourshaba.dev` (the address that receives enquiries) and confirm the email they send.
-2. Turnstile (recommended): in the Cloudflare dashboard create a Turnstile widget for `www.favourshaba.dev`. Copy the **site key**. Put the **secret key** into your Web3Forms form settings, where their documentation describes Turnstile verification. Check their current docs, as this depends on their service.
-3. In Cloudflare (your Worker's build variables), add `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. For local testing copy `.env.example` to `.env.local`. Both values are public by design; never put a secret key in the repo.
-4. Rebuild. A static site reads these values at build time, so a new build is needed after any change.
+## Resend setup (about 10 minutes, free tier)
+1. Create an account at resend.com → Domains → add `favourshaba.dev` → add the DNS records it lists (SPF/DKIM) → Verify.
+2. API Keys → create a key with "Sending access" → paste into Railway as `RESEND_API_KEY`.
+3. Set `CONTACT_FROM_EMAIL` to an address on that domain and `CONTACT_TO_EMAIL` to where you read mail.
 
-## Domain
-The canonical domain is `https://www.favourshaba.dev` (metadata, sitemap, Open Graph, structured data). Redirecting the bare `favourshaba.dev` to `www` is a Cloudflare dashboard setting (a Redirect Rule, with the bare domain's DNS record proxied) and cannot be set from this repo. Test it with a non-production check before relying on it.
+## Adding a project screenshot
+See `SCREENSHOTS.md`. Real screenshots replace the labelled "UI Concept" images automatically once registered in `data/site.ts`.
 
-## Preview deploys
-`wrangler.jsonc` now has an empty `"previews": {}` block, which `wrangler preview` requires. Nothing else in the Worker setup changed.
-
-## Review locally
-`npm ci && npm run typecheck && npm run build && npx serve out` then open http://localhost:3000, check `/`, `/projects/<slug>/` for all four projects, the enlarge viewer, the contact form and narrow (375px) widths.
+## Git
+    git add .
+    git commit -m "Portfolio redesign"
+    git push

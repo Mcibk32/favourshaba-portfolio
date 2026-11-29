@@ -1,12 +1,12 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
+import Overview from '@/components/Overview';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Services from '@/components/Services';
 import Projects from '@/components/Projects';
-import DesignShowcase from '@/components/DesignShowcase';
+import Experience from '@/components/Experience';
 import Process from '@/components/Process';
-import WhyMe from '@/components/WhyMe';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <Nav />
       <main id="main">
-        <Hero /><About /><Skills /><Services /><Projects /><DesignShowcase /><Process /><WhyMe /><Contact />
+        <Hero /><Overview /><About /><Skills /><Services /><Projects /><Experience /><Process /><Contact />
       </main>
       <Footer />
     </>

@@ -1,65 +1,81 @@
 'use client';
-import { useState } from 'react';
-import Script from 'next/script';
-import { Mail, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Mail, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { site } from '@/data/site';
+import { validateContact, type ContactErrors, type ContactInput } from '@/lib/contact';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
-declare global { interface Window { turnstile?: { reset: () => void } } }
-
-const types = ['Website', 'Web application', 'Mobile application', 'UI/UX design', 'Admin dashboard', 'Improvement or maintenance', 'Full-time or remote role', 'Something else'];
-const field = 'mt-1.5 w-full rounded-xl border border-line bg-ink px-4 py-3 text-white placeholder:text-mist/60 focus:border-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-mint/40';
-
-// Public keys, supplied as build variables (see .env.example). Without them the form falls back to opening the visitor's email app.
-const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '';
-const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
-
-type State = 'idle' | 'sending' | 'sent' | 'mail' | 'error' | 'check';
+const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
+const field = 'mt-1.5 w-full rounded-xl border bg-ink px-4 py-3 text-white placeholder:text-mist/60 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40';
+type Status = 'idle' | 'loading' | 'success' | 'error';
+const empty: ContactInput = { name: '', email: '', subject: '', message: '' };
 
 export default function Contact() {
-  const [state, setState] = useState<State>('idle');
-  const hosted = FORM_KEY.length > 0;
+  const [values, setValues] = useState<ContactInput>(empty);
+  const [errors, setErrors] = useState<ContactErrors>({});
+  const [status, setStatus] = useState<Status>('idle');
+  const [notice, setNotice] = useState('');
+  const started = useRef(Date.now());
+
+  useEffect(() => {
+    if (!TURNSTILE_KEY || document.getElementById('cf-turnstile-script')) return;
+    const s = document.createElement('script');
+    s.id = 'cf-turnstile-script'; s.async = true; s.defer = true;
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    document.head.appendChild(s);
+  }, []);
+
+  const focusFirst = (found: ContactErrors) => {
+    const first = (['name', 'email', 'subject', 'message'] as const).find((k) => found[k]);
+    if (first) document.getElementById(`c-${first}`)?.focus();
+  };
+
+  const set = (k: keyof ContactInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const d = new FormData(form);
-    if (d.get('botcheck')) return; // honeypot: real visitors never fill this in
-    const name = String(d.get('name') ?? ''), email = String(d.get('email') ?? ''), type = String(d.get('type') ?? ''), message = String(d.get('message') ?? '');
-
-    if (!hosted) {
-      const body = `Hi Favour,\n\n${message}\n\nProject type: ${type}\nName: ${name}\nReply to: ${email}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${type}`)}&body=${encodeURIComponent(body)}`;
-      setState('mail');
+    if (status === 'loading') return;
+    const found = validateContact(values);
+    setErrors(found);
+    if (Object.keys(found).length) {
+      setStatus('idle'); setNotice('');
+      focusFirst(found);
       return;
     }
-    const token = String(d.get('cf-turnstile-response') ?? '');
-    if (TURNSTILE_KEY && !token) { setState('check'); return; }
-
-    setState('sending');
+    setStatus('loading'); setNotice('');
+    const fd = new FormData(e.currentTarget);
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: FORM_KEY, subject: `Portfolio enquiry: ${type}`, from_name: name, name, email,
-          project_type: type, message, botcheck: '', ...(token ? { 'cf-turnstile-response': token } : {}),
-        }),
+      const res = await fetch('/api/contact/', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, website: fd.get('website') ?? '', startedAt: started.current, turnstileToken: fd.get('cf-turnstile-response') ?? '' }),
       });
-      const json = (await res.json().catch(() => null)) as { success?: boolean } | null;
-      if (res.ok && json?.success) { form.reset(); window.turnstile?.reset(); setState('sent'); }
-      else setState('error');
-    } catch { setState('error'); }
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) { setStatus('success'); setValues(empty); return; }
+      if (res.status === 422 && data.fields) { setErrors(data.fields); setStatus('idle'); focusFirst(data.fields); return; }
+      const msg: Record<string, string> = {
+        rate_limited: 'You have sent several messages recently. Please try again later.',
+        too_fast: 'That was very quick. Please check your message and try again.',
+        captcha: 'The spam check did not pass. Please try again.',
+        not_configured: 'The contact form is not available right now.',
+      };
+      setNotice(msg[data.error] ?? 'Something went wrong sending your message. Please try again.');
+      setStatus('error');
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    } catch {
+      setNotice('Could not reach the server. Check your connection and try again.');
+      setStatus('error');
+    }
   }
 
-  const status: Record<State, string> = {
-    idle: hosted ? 'Your message is sent straight to my inbox. I will reply by email.' : 'This form opens your email app with your message filled in. Nothing is sent until you press send there.',
-    sending: 'Sending your message…',
-    sent: 'Thank you. Your message has been sent and I will reply by email.',
-    mail: 'Your email app should open with the message ready to send. If nothing opens, email me directly at the address shown.',
-    error: `Sorry, your message could not be sent. Please try again, or email me directly at ${site.email}.`,
-    check: 'Please complete the security check before sending.',
-  };
+  const err = (k: keyof ContactInput) => errors[k];
+  const common = (k: keyof ContactInput) => ({
+    name: k, value: values[k], onChange: set(k), 'aria-invalid': err(k) ? true : undefined,
+    'aria-describedby': err(k) ? `${k}-error` : undefined, className: `${field} ${err(k) ? 'border-red-400' : 'border-line'}`,
+  });
+  const fieldError = (k: keyof ContactInput) => err(k) ? <p id={`${k}-error`} className="mt-1.5 text-sm text-red-300">{err(k)}</p> : null;
 
   return (
     <section id="contact" className="section border-t border-line/60" aria-labelledby="contact-title">
@@ -67,32 +83,41 @@ export default function Contact() {
         <div>
           <h2 id="contact-title" className="h2">Have an Idea? Let&apos;s Build Something Great.</h2>
           <p className="lead">Whether you&apos;re starting a new project, improving an existing product or looking for a developer to join your team, I&apos;d be happy to discuss the opportunity.</p>
-          <p className="mt-6 text-mist">Based in {site.location}.{site.showAvailability ? ` ${site.availabilityText}.` : ''}</p>
-          <ul className="mt-6 space-y-3 text-mist">
-            {site.email && <li><a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 hover:text-mint"><Mail size={18} aria-hidden />{site.email}</a></li>}
-            <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-mint"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
-            {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-mint"><LinkedinIcon className="h-[18px] w-[18px]" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>}
+          <ul className="mt-8 space-y-3 text-mist">
+            {site.email && <li><a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 hover:text-accent"><Mail size={18} aria-hidden />{site.email}</a></li>}
+            <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
+            {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><LinkedinIcon className="h-[18px] w-[18px]" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>}
           </ul>
         </div>
-        <form onSubmit={onSubmit} className="card space-y-5 p-6 sm:p-8" aria-label="Project enquiry form">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm">Name<input name="name" required autoComplete="name" className={field} placeholder="Your name" /></label>
-            <label className="block text-sm">Email<input name="email" type="email" required autoComplete="email" className={field} placeholder="you@company.com" /></label>
-          </div>
-          <label className="block text-sm">What do you need?
-            <select name="type" required defaultValue="" className={field}><option value="" disabled>Select a project type</option>{types.map((t) => <option key={t}>{t}</option>)}</select>
-          </label>
-          <label className="block text-sm">Project details<textarea name="message" required rows={5} className={field} placeholder="Tell me about your goals, timeline and anything else that helps." /></label>
-          {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
-          <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-          {hosted && TURNSTILE_KEY && (
+        <form onSubmit={onSubmit} noValidate className="card space-y-5 p-6 sm:p-8" aria-label="Contact form">
+          {status === 'success' ? (
+            <div role="status" className="py-8 text-center">
+              <CheckCircle2 className="mx-auto text-accent" size={40} aria-hidden />
+              <h3 className="mt-4 font-display text-2xl font-semibold">Message sent</h3>
+              <p className="mx-auto mt-2 max-w-sm text-mist">Thank you. I&apos;ll reply to the email address you provided as soon as I can.</p>
+              <button type="button" className="btn btn-ghost mt-6" onClick={() => { setStatus('idle'); started.current = Date.now(); }}>Send another message</button>
+            </div>
+          ) : (
             <>
-              <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
-              <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div><label htmlFor="c-name" className="block text-sm">Name</label><input id="c-name" autoComplete="name" required placeholder="Your name" {...common('name')} />{fieldError('name')}</div>
+                <div><label htmlFor="c-email" className="block text-sm">Email</label><input id="c-email" type="email" autoComplete="email" required placeholder="you@company.com" {...common('email')} />{fieldError('email')}</div>
+              </div>
+              <div><label htmlFor="c-subject" className="block text-sm">Subject</label><input id="c-subject" required placeholder="What is this about?" {...common('subject')} />{fieldError('subject')}</div>
+              <div><label htmlFor="c-message" className="block text-sm">Message</label><textarea id="c-message" rows={6} required placeholder="Tell me about your goals, timeline and anything else that helps." {...common('message')} />{fieldError('message')}</div>
+              {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+              </div>
+              {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />}
+              <button type="submit" disabled={status === 'loading'} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">
+                {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />Sending…</> : <><Send size={16} aria-hidden />Send message</>}
+              </button>
+              <div role="alert" aria-live="assertive">
+                {status === 'error' && <p className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /><span>{notice}{site.email && <> You can also email me at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</span></p>}
+              </div>
             </>
           )}
-          <button type="submit" disabled={state === 'sending'} className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"><Send size={16} aria-hidden />{hosted ? (state === 'sending' ? 'Sending…' : 'Send message') : 'Open email to send'}</button>
-          <p className={`text-sm ${state === 'error' || state === 'check' ? 'text-[#FF8A8A]' : state === 'sent' ? 'text-mint' : 'text-mist'}`} role="status" aria-live="polite">{status[state]}</p>
         </form>
       </div>
     </section>
