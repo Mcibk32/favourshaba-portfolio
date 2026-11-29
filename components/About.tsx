@@ -9,6 +9,7 @@ export default function About() {
         <div className="space-y-5 text-lg leading-relaxed text-mist">
           <p>I&apos;m interested in software engineering, digital product development and interface design, and in using technology to solve practical business problems.</p>
           <p>I enjoy working across web development, mobile application development, UI/UX design and full-stack product development, so an idea can move from first sketch to a working product with one consistent point of view.</p>
+          <p>Alongside client-ready web and mobile work, I&apos;m the founder or creator behind four of my own product projects: Checkscrow, Jukwaa, Aurelia Global and VoicePilot AI. They are all still in development, and the portfolio says so plainly.</p>
           <blockquote className="border-l-2 border-mint pl-5 text-white">
             I believe great digital products combine thoughtful design, reliable engineering and a clear understanding of the people who use them.
           </blockquote>

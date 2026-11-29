@@ -36,6 +36,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const hasReal = p.shots.some((s) => s.image);
   const allReal = p.shots.every((s) => s.image);
 
+  const jsonLd = {
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.name, description: p.description,
+    url: `${site.domain}/projects/${p.slug}/`, creator: { '@type': 'Person', name: site.name, url: site.domain },
+  };
   return (
     <>
       <Nav prefix="/" />
@@ -47,11 +51,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{p.name}</h1>
               <span className="chip !border-mint/40 !text-mint">{p.status}</span>
             </div>
-            <p className="mt-2 text-mist">{p.kind}</p>
+            <p className="mt-2 text-mist">{p.kind} · <span className="text-white/90">{p.roleTitle}</span></p>
             <p className="mt-5 text-lg leading-relaxed text-mist">{p.intro}</p>
           </header>
 
-          <section id="gallery" className="mt-12 scroll-mt-24" aria-labelledby="gallery-title">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            <section className="card p-6" aria-labelledby="problem"><h2 id="problem" className="font-display text-xl font-semibold">The problem</h2><p className="mt-3 leading-relaxed text-mist">{p.problem}</p></section>
+            <section className="card p-6" aria-labelledby="vision"><h2 id="vision" className="font-display text-xl font-semibold">Product vision</h2><p className="mt-3 leading-relaxed text-mist">{p.vision}</p></section>
+          </div>
+
+          <section id="gallery" className="mt-14 scroll-mt-24" aria-labelledby="gallery-title">
             <H id="gallery-title">Interface previews</H>
             <p className="mt-2 max-w-2xl text-sm text-mist">
               {allReal ? 'Screenshots from the project. Select an image to enlarge it.' : hasReal ? 'Each image is labelled as a real screenshot or a UI concept. Select an image to enlarge it.' : 'These are UI concepts — design explorations of the intended interface, not screenshots of working software. Select an image to enlarge it.'}
@@ -62,6 +71,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
             <div className="space-y-12">
               <section aria-labelledby="objective"><H id="objective">Objective</H><p className="mt-3 leading-relaxed text-mist">{p.objective}</p></section>
+              <section aria-labelledby="features"><H id="features">{p.featuresHeading}</H>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="card flex gap-3 p-4 text-sm leading-relaxed text-mist"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />{f}</li>)}</ul>
+                {p.status !== 'Completed' && <p className="mt-3 text-sm text-mist">This project is {p.status.toLowerCase()}, so features are at different stages and may change.</p>}
+              </section>
               <section aria-labelledby="walk"><H id="walk">Interface walkthrough</H>
                 <ol className="mt-4 space-y-4">{p.shots.map((s, n) => (
                   <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint/15 text-sm font-semibold text-mint">{n + 1}</span><div><p className="font-medium">{s.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{s.explains}</p></div></li>
@@ -94,6 +107,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </nav>
         </div>
       </main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Footer prefix="/" />
     </>
   );

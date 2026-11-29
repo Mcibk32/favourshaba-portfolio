@@ -21,7 +21,8 @@ npm run build      # writes the static site to ./out
 2. Fill `technologies` only with tools you actually used (empty = hidden, focus tags show instead).
 3. Set `status` honestly: `Concept`, `In development`, `Completed` or `Private`.
 4. Add `github`, `liveUrl`, `caseStudyUrl` only if they exist. Empty links are hidden.
-5. Screenshot: put the image in `public/projects/` (e.g. `checkscrow.png`) and set `thumbnail: '/projects/checkscrow.png'`. Without it a labelled "Concept mockup" is shown.
+5. Interface previews: see `SCREENSHOTS.md`. Each shot is a labelled **UI Concept** until its real screenshot exists; add the file to `public/projects/<slug>/<shot-id>.webp` and add `'<slug>/<shot-id>'` to the `available` set in `data/site.ts`.
+6. Every project also gets its own page at `/projects/<slug>/` (static, included in the sitemap).
 
 ## Deploy to GitHub
 ```

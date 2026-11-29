@@ -26,7 +26,8 @@ export default function Contact() {
         <div>
           <h2 id="contact-title" className="h2">Have an Idea? Let&apos;s Build Something Great.</h2>
           <p className="lead">Whether you&apos;re starting a new project, improving an existing product or looking for a developer to join your team, I&apos;d be happy to discuss the opportunity.</p>
-          <ul className="mt-8 space-y-3 text-mist">
+          <p className="mt-6 text-mist">Based in {site.location}.{site.showAvailability ? ` ${site.availabilityText}.` : ''}</p>
+          <ul className="mt-6 space-y-3 text-mist">
             {ready && <li><a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 hover:text-mint"><Mail size={18} aria-hidden />{site.email}</a></li>}
             <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-mint"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
             {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-mint"><LinkedinIcon className="h-[18px] w-[18px]" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>}
