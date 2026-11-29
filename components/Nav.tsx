@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { nav, site } from '@/data/site';
 
-export default function Nav({ prefix = '' }: { prefix?: string }) {
+export default function Nav({ prefix = '', current = '#home' }: { prefix?: string; current?: string }) {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#home');
+  const [active, setActive] = useState(current);
 
   useEffect(() => {
     const ids = nav.map((n) => n.href.slice(1));

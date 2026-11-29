@@ -6,18 +6,16 @@ export const site = {
   name: 'Favour Shaba',
   title: 'Full-Stack Developer | Mobile App Developer | UI/UX Designer',
   location: 'Istanbul, Türkiye',
-  domain: 'https://favourshaba.dev',
-  // TODO: add your real email address (e.g. 'you@example.com'). Used by the contact form and links.
+  domain: 'https://www.favourshaba.dev',
   email: 'contactme@favourshaba.dev',
   github: 'https://github.com/Mcibk32/',
-  // TODO: add your LinkedIn profile URL. Hidden until filled in.
   linkedin: 'https://www.linkedin.com/in/favourshaba/',
   // Set to false to hide the availability badge in the hero.
   showAvailability: true,
   availabilityText: 'Open to freelance projects and remote roles',
-  seoTitle: 'Favour Shaba | Full-Stack Developer, Mobile App Developer & UI/UX Designer',
+  seoTitle: 'Favour Shaba | Full-Stack, React & Next.js Developer',
   seoDescription:
-    'Explore the portfolio of Favour Shaba, a Full-Stack Developer, Mobile App Developer and UI/UX Designer building modern websites, web applications and cross-platform mobile experiences.',
+    'Full-Stack Developer building websites, web applications and mobile apps with React, Next.js, TypeScript and Node.js. UI/UX design for startups and businesses.',
 };
 
 export const nav = [
@@ -31,33 +29,31 @@ export const nav = [
 ];
 
 export const skillGroups = [
-  { title: 'Frontend Development', icon: 'code', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js'] },
+  { title: 'Frontend Development', icon: 'code', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Responsive web design'] },
+  { title: 'Backend Development', icon: 'server', items: ['Node.js', 'Express.js', 'REST API development', 'Payment integration', 'Webhook handling'] },
   { title: 'Mobile Development', icon: 'phone', items: ['React Native', 'Expo', 'Flutter', 'Java'] },
-  { title: 'Styling', icon: 'brush', items: ['Tailwind CSS', 'Bootstrap', 'Responsive web design'] },
-  {
-    title: 'UI/UX Design', icon: 'pen',
-    items: ['User Interface Design', 'User Experience Design', 'Wireframing', 'Prototyping', 'Responsive Design', 'Design Systems'],
-  },
-  { title: 'Developer Tools', icon: 'git', items: ['Git', 'GitHub'] },
+  { title: 'UI/UX Design', icon: 'pen', items: ['User Interface Design', 'User Experience Design', 'Wireframing', 'Prototyping', 'Design Systems'] },
+  { title: 'Databases and APIs', icon: 'database', items: ['PostgreSQL', 'Drizzle ORM', 'Database design', 'REST APIs'] },
+  { title: 'Development Tools', icon: 'git', items: ['Git', 'GitHub'] },
 ] as const;
 
 export const services = [
-  { icon: 'globe', title: 'Website Development',
+  { icon: 'globe', title: 'Website Development', project: 'aurelia-global',
     text: 'Responsive business websites, personal websites, corporate websites and landing pages.',
     benefit: 'A professional online presence that works on every device.' },
-  { icon: 'layers', title: 'Web Application Development',
-    text: 'Interactive web applications, business platforms and custom digital solutions.',
+  { icon: 'layers', title: 'Web Application Development', project: 'checkscrow',
+    text: 'Interactive web applications with Node.js and PostgreSQL back ends, business platforms and custom digital solutions.',
     benefit: 'Software shaped around how your business actually works.' },
-  { icon: 'phone', title: 'Mobile Application Development',
+  { icon: 'phone', title: 'Mobile Application Development', project: 'checkscrow',
     text: 'Cross-platform mobile applications using Flutter and React Native, with Java included where appropriate.',
     benefit: 'One product reaching users on both major platforms.' },
-  { icon: 'pen', title: 'UI/UX Design',
+  { icon: 'pen', title: 'UI/UX Design', project: 'jukwaa',
     text: 'User research-informed interface planning, wireframes, prototypes and polished user interfaces.',
     benefit: 'Interfaces people understand quickly and enjoy using.' },
-  { icon: 'dash', title: 'Admin Dashboard Development',
+  { icon: 'dash', title: 'Admin Dashboard Development', project: 'checkscrow',
     text: 'Functional dashboards and management interfaces for businesses.',
     benefit: 'Clear control over your data and daily operations.' },
-  { icon: 'wrench', title: 'Website Improvement and Maintenance',
+  { icon: 'wrench', title: 'Website Improvement and Maintenance', project: '',
     text: 'Fixing issues, improving performance, updating interfaces and adding new functionality.',
     benefit: 'An existing product that keeps getting better.' },
 ] as const;
@@ -82,15 +78,30 @@ export interface Project {
   name: string;
   kind: string;
   description: string;
+  /** Your title on this project, shown on the card and page. */
+  roleTitle: string;
   intro: string;
+  /** The problem the project responds to (keep factual; no invented statistics). */
+  problem: string;
+  /** Where the product is heading. */
+  vision: string;
   objective: string;
   role: string[];
+  featuresHeading: string;
+  features: string[];
   /** Technologies ACTUALLY used. Leave empty until confirmed — nothing is shown when empty. */
   technologies: string[];
   /** Descriptive focus areas (not technologies). */
   focus: string[];
-  /** Honest notes on design/development challenges and intended functionality. */
-  notes: { heading: string; points: string[] }[];
+  /** Label for `technologies`: 'Technologies used' only for what is really used; otherwise 'Planned architecture' / 'Planned direction'. */
+  techLabel: string;
+  decisionsHeading: string;
+  /** Genuine design/development decisions. Leave empty rather than invent. */
+  decisions: { title: string; text: string }[];
+  /** Genuine challenges and the approach taken. Leave empty rather than invent. */
+  challenges: { title: string; text: string }[];
+  /** Work genuinely done so far. Leave empty if unsure. */
+  workDone: string[];
   status: ProjectStatus;
   /** Plain-language statement of where the project really is. */
   statusNote: string;
@@ -101,27 +112,45 @@ export interface Project {
   caseStudyUrl: string;
 }
 
-const concept = (slug: string, id: string, title: string, device: 'desktop' | 'mobile', explains: string): Shot => ({
-  id, title, explains, device, image: '',
-  alt: `UI concept: ${title} screen for ${slug.replace('-', ' ')}. A design exploration, not a screenshot of working software.`,
-});
+/**
+ * Real screenshots you have added to /public/projects/<slug>/<shot-id>.webp.
+ * Add the key here (e.g. 'checkscrow/dashboard') once the file exists and that shot switches from "UI Concept" to "Screenshot".
+ */
+const available = new Set<string>([]);
 
-// TODO: confirm each `status` is accurate before publishing.
+const names: Record<string, string> = { checkscrow: 'Checkscrow', jukwaa: 'Jukwaa', 'aurelia-global': 'Aurelia Global', 'voicepilot-ai': 'VoicePilot AI' };
+
+const concept = (slug: string, id: string, title: string, device: 'desktop' | 'mobile', explains: string): Shot => {
+  const key = `${slug}/${id}`;
+  const real = available.has(key);
+  return {
+    id, title, explains, device,
+    image: real ? `/projects/${key}.webp` : '',
+    alt: real ? `Screenshot of the ${title.toLowerCase()} screen in ${names[slug]}.` : `UI concept of the ${title.toLowerCase()} screen for ${names[slug]}. A design exploration, not a screenshot of working software.`,
+  };
+};
+
 export const projects: Project[] = [
   {
     slug: 'checkscrow', name: 'Checkscrow', kind: 'Fintech / marketplace',
     description: 'A Nigerian escrow and marketplace platform designed to support safer transactions between buyers and sellers, with web and mobile apps in development.',
     intro: 'Checkscrow is an escrow platform for buyers and sellers in Nigeria. A trade holds the buyer’s payment until the order is confirmed, so both sides can see what has happened and what comes next.',
     objective: 'Make an escrow process feel simple and trustworthy to first-time users, with a single clear screen for each trade.',
-    role: ['UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
-    technologies: ['TypeScript', 'React', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Drizzle ORM', 'React Native', 'Expo'],
+    roleTitle: 'Founder & Full-Stack Developer',
+    problem: 'Buying and selling online often depends on trust between people who have never met. Paying first leaves the buyer exposed, and delivering first leaves the seller exposed.',
+    vision: 'One clear trade room per transaction: payment is held until the buyer confirms the order, both sides see the same status, and support and dispute paths are built in. Web and mobile apps share one backend.',
+    featuresHeading: 'Key features',
+    features: ['Escrow trades with a clear status timeline for buyer and seller', 'A wallet and payment funding through payment providers', 'Identity verification for users', 'Dispute and support paths', 'An admin workspace for staff', 'A companion mobile app'],
+    role: ['Founded the project and lead its product direction.', 'UI/UX design of the web and mobile interfaces.', 'Full-stack web development.', 'Mobile app development.'],
+    technologies: ["TypeScript", "React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Drizzle ORM", "Paystack", "React Native", "Expo"],
     focus: ['Escrow flow', 'Trust and safety UX', 'Marketplace'],
-    notes: [
-      { heading: 'Design challenge', points: ['Making an escrow process feel simple and trustworthy to first-time users.', 'Showing transaction status clearly to both buyer and seller.'] },
-      { heading: 'Intended functionality', points: ['Buyer and seller transaction journeys.', 'Funds held until the order is confirmed.', 'Dispute and support paths.'] },
-    ],
+    techLabel: "Technologies used",
+    decisionsHeading: "Important development decisions",
+    decisions: [{"title": "Escrow funds kept separate from business funds", "text": "The payment design separates money held in escrow from the business’s own funds, so funds held for a trade are accounted for on their own."}, {"title": "Every trade and payment tracked in the database", "text": "Transaction records are designed so the state of each trade and payment can be traced from start to finish."}, {"title": "Payment events handled through webhooks", "text": "Payment-provider (Paystack) events are processed on the server through webhook handling."}, {"title": "One trade, one screen", "text": "Each trade has a single trade room showing its status, both parties and the actions available."}, {"title": "One back end for web and mobile", "text": "The web app and the Expo mobile app are designed to use the same back-end API."}],
+    challenges: [{"title": "A reliable payment and escrow architecture", "text": "Making payments, transaction tracking, payment-provider integration, webhook handling and the separation of business and escrow funds work together reliably. This is the core engineering challenge of the project and it is still being developed."}],
+    workDone: ["Payment-provider (Paystack) integration and webhook handling", "Database design with PostgreSQL and Drizzle ORM", "Transaction tracking", "A REST API back end in Node.js and Express", "Web and mobile (Expo) app development"],
     status: 'In development',
-    statusNote: 'In development. The screens below are UI concepts that show the intended design; they are not screenshots of the running application.',
+    statusNote: 'In development. The screens below are UI concepts that show the intended design; they are not screenshots of the running application. The payment and escrow functionality described here is part of ongoing development and should not be read as a launched product.',
     shots: [
       concept('checkscrow', 'landing', 'Landing page', 'desktop', 'Explains the idea in one headline and shows the four stages of a trade, so a new visitor understands escrow before signing up.'),
       concept('checkscrow', 'dashboard', 'User dashboard', 'desktop', 'A home screen for active trades, funds held in escrow and anything waiting on the user.'),
@@ -136,11 +165,20 @@ export const projects: Project[] = [
     description: 'A social networking platform project focused on connecting people, encouraging conversations and promoting African-centred culture, technology and community.',
     intro: 'Jukwaa is a social platform project with an African-centred, global outlook. The interface aims to feel as familiar and modern as any international social network while giving community and culture a central place.',
     objective: 'Design feeds, profiles and community spaces that encourage meaningful conversation.',
-    role: ['UI/UX design of the feed, profile and community screens.', 'Interface and front-end development.'],
-    technologies: [], focus: ['Community', 'Conversation', 'Social UX'],
-    notes: [{ heading: 'Design focus', points: ['Interfaces that encourage meaningful conversation.', 'Clear feeds, profiles and community spaces.'] }],
+    roleTitle: 'Founder & Product Developer',
+    problem: 'Most large social platforms are built for a global audience. Jukwaa explores a space where African culture, technology and community are first-class, without losing the familiar feel of a modern social network.',
+    vision: 'A modern social platform with an African-centred identity and a global outlook, built around conversation, communities and discovery.',
+    featuresHeading: 'Planned features',
+    features: ['A main feed with a post composer', 'User profiles', 'Communities and discovery', 'A mobile-friendly feed experience'],
+    role: ['Founded the project and lead its product direction.', 'UI/UX design of the feed, profile and community screens.', 'Interface and front-end development.'],
+    technologies: ["Next.js", "TypeScript", "Expo / React Native", "PostgreSQL", "Drizzle ORM", "pnpm workspaces", "Turborepo"], focus: ['Community', 'Conversation', 'Social UX'],
+    techLabel: "Planned architecture",
+    decisionsHeading: "Planned design decisions",
+    decisions: [{"title": "A modular monorepo", "text": "The planned architecture uses pnpm workspaces and Turborepo so web and mobile can share code and tooling."}, {"title": "One product on web and mobile", "text": "Next.js for the web app and Expo / React Native for mobile, designed as one cross-platform product."}, {"title": "PostgreSQL with Drizzle ORM", "text": "Planned as the data layer."}],
+    challenges: [],
+    workDone: [],
     status: 'In development',
-    statusNote: 'In development. The screens below are UI concepts for the planned interface; they are not screenshots of a working product.',
+    statusNote: 'In development. The screens below are UI concepts for the planned interface; they are not screenshots of a working product. The architecture described here is planned; it is not a completed production system.',
     shots: [
       concept('jukwaa', 'feed', 'Main feed', 'desktop', 'A three-column layout: navigation, a feed with a post composer, and suggested communities.'),
       concept('jukwaa', 'profile', 'User profile', 'desktop', 'Cover, identity and tabs for posts, replies, media and communities.'),
@@ -151,15 +189,24 @@ export const projects: Project[] = [
     github: '', liveUrl: '', caseStudyUrl: '',
   },
   {
-    slug: 'aurelia-global', name: 'Aurelia Global', kind: 'Consultancy website',
-    description: 'An international consultancy website project focused on education, travel and visa-related services.',
-    intro: 'Aurelia Global is a consultancy website for education, travel and visa services, designed in a deep navy and gold identity.',
+    slug: 'aurelia-global', name: 'Aurelia Global', kind: 'Business & digital product',
+    description: 'An international travel, education, visa consultancy and tourism business, with its digital presence and brand direction in development.',
+    intro: 'Aurelia Global is an international travel, education, visa consultancy and tourism business. This project covers its digital presence and brand direction, in a deep navy and gold identity.',
     objective: 'Explain education, travel and visa services in plain language and make booking a consultation easy.',
-    role: ['Brand-led UI/UX design.', 'Responsive website design and development.'],
+    roleTitle: 'Founder & Digital Product Lead',
+    problem: 'Planning study abroad, travel or a visa application can mean scattered, confusing information and unclear next steps.',
+    vision: 'A clear, trustworthy digital presence that explains education, travel and visa services in plain language and makes booking a consultation easy.',
+    featuresHeading: 'Planned features',
+    features: ['A homepage that explains the three service areas', 'Travel and visa service pages', 'A study abroad section', 'Destination guides', 'A consultation request form'],
+    role: ['Founded the business and lead its digital product direction.', 'Brand and interface direction in the navy and gold identity.', 'Planning the website and how services are presented.'],
     technologies: [], focus: ['Service presentation', 'Responsive layout', 'Trust-building design'],
-    notes: [{ heading: 'Design focus', points: ['Explaining education, travel and visa services in plain language.', 'A responsive layout that works for visitors on any device.'] }],
+    techLabel: "Technologies used",
+    decisionsHeading: "Important development decisions",
+    decisions: [],
+    challenges: [],
+    workDone: [],
     status: 'In development',
-    statusNote: 'In development. The screens below are UI concepts using the navy and gold direction; they are not the finished website.',
+    statusNote: 'In development. The screens below are UI concepts using the navy and gold direction; they are not a finished website or a custom software platform.',
     shots: [
       concept('aurelia-global', 'home', 'Homepage', 'desktop', 'A clear promise, the three service areas and a prominent consultation button.'),
       concept('aurelia-global', 'visa', 'Travel and visa services', 'desktop', 'Service cards that let a visitor pick the kind of support they need.'),
@@ -174,11 +221,20 @@ export const projects: Project[] = [
     description: 'An AI-powered desktop assistant in development, exploring natural voice interaction, productivity and intelligent communication workflows.',
     intro: 'VoicePilot AI is a desktop assistant in development. The interface explores how voice can fit into everyday desktop work, with clear feedback while the assistant listens.',
     objective: 'Give users obvious feedback about what the assistant is hearing, doing and saying, with simple controls.',
-    role: ['UI/UX design of the desktop interface.', 'Interface and application development.'],
-    technologies: [], focus: ['Voice interaction', 'Productivity', 'Communication workflows'],
-    notes: [{ heading: 'Exploration', points: ['How voice commands fit into everyday desktop work.', 'Giving users clear feedback while the assistant listens and acts.'] }],
+    roleTitle: 'Creator & Product Developer',
+    problem: 'Desktop work means constant switching between tools. Voice could reduce that friction, but only if the user can always see what the assistant is hearing and doing.',
+    vision: 'A desktop assistant with natural voice interaction, clear listening feedback and simple controls, exploring productivity and communication workflows.',
+    featuresHeading: 'Planned features',
+    features: ['Natural voice interaction', 'Communication automation workflows', 'AI integration', 'A desktop interface with clear listening feedback, call controls and voice settings'],
+    role: ['Created the project and lead its product development.', 'UI/UX design of the desktop interface.', 'Interface and application development.'],
+    technologies: ["Tauri"], focus: ['Voice interaction', 'Productivity', 'Communication workflows'],
+    techLabel: "Planned direction",
+    decisionsHeading: "Planned design decisions",
+    decisions: [{"title": "A desktop application built with Tauri", "text": "The project direction is a Tauri desktop application, with a roadmap covering voice interaction, communication automation and AI integration."}],
+    challenges: [],
+    workDone: [],
     status: 'In development',
-    statusNote: 'In development. The screens below are UI concepts; the features they show are not claimed to be working yet.',
+    statusNote: 'In development. The screens below are UI concepts; the features they show are not claimed to be working yet. The roadmap features are planned; the complete application is not finished.',
     shots: [
       concept('voicepilot-ai', 'dashboard', 'Desktop dashboard', 'desktop', 'Assistant status, quick actions and recent sessions in one place.'),
       concept('voicepilot-ai', 'assistant', 'Voice assistant', 'desktop', 'A listening state with a live waveform and transcript area.'),
@@ -190,7 +246,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const process = [
+export const workProcess = [
   { title: 'Discovery', text: "Understand the client's goals and requirements." },
   { title: 'Planning', text: 'Define the product structure and solution.' },
   { title: 'Design', text: 'Create the interface and user experience.' },
@@ -202,7 +258,7 @@ export const process = [
 export const whyMe = [
   { title: 'Design and development thinking', text: 'One person who can plan the interface and build it, so nothing gets lost between design and code.' },
   { title: 'Responsive, user-focused interfaces', text: 'Layouts that work from small phones to large monitors.' },
-  { title: 'Modern web technologies', text: 'React, Next.js, TypeScript and Tailwind CSS.' },
+  { title: 'Modern web technologies', text: 'React, Next.js, TypeScript, Tailwind CSS, Node.js and PostgreSQL.' },
   { title: 'Cross-platform mobile', text: 'Flutter and React Native for iOS and Android.' },
   { title: 'Attention to usability', text: 'Clear navigation, readable type and accessible interactions.' },
   { title: 'Practical business focus', text: 'Features chosen to solve a real problem, not to pad a list.' },

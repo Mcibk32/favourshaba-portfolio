@@ -19,11 +19,18 @@ export const viewport: Viewport = { themeColor: '#0A101F' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
-    '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.domain,
-    jobTitle: 'Full-Stack Developer, Mobile App Developer and UI/UX Designer',
-    address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
-    sameAs: [site.github, site.linkedin].filter(Boolean),
-    ...(site.email ? { email: site.email } : {}),
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person', '@id': `${site.domain}/#person`, name: site.name, url: site.domain,
+        jobTitle: 'Full-Stack Developer, Web Application Developer, Mobile App Developer and UI/UX Designer',
+        knowsAbout: ['Full-stack development', 'React', 'Next.js', 'TypeScript', 'Node.js', 'React Native', 'Flutter', 'UI/UX design'],
+        address: { '@type': 'PostalAddress', addressLocality: 'Istanbul', addressCountry: 'TR' },
+        sameAs: [site.github, site.linkedin].filter(Boolean),
+        ...(site.email ? { email: site.email } : {}),
+      },
+      { '@type': 'WebSite', '@id': `${site.domain}/#website`, url: site.domain, name: `${site.name} — Portfolio`, inLanguage: 'en', publisher: { '@id': `${site.domain}/#person` } },
+    ],
   };
   return (
     <html lang="en">

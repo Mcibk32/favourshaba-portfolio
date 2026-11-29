@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react';
-import { site } from '@/data/site';
+import Link from 'next/link';
+import { projects, site } from '@/data/site';
 import { GithubIcon } from './Icons';
 
 function DesignToCode() {
@@ -43,18 +44,23 @@ export default function Hero() {
             </p>
           )}
           <h1 id="hero-title" className="rise font-display text-[2.6rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]" style={{ animationDelay: '.05s' }}>
-            Designing and Building Digital Experiences That Matter.
+            Full-Stack Developer Building Websites, Web Applications &amp; Mobile Apps.
           </h1>
           <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-mist" style={{ animationDelay: '.15s' }}>
-            I&apos;m Favour Shaba — a Full-Stack Developer, Mobile App Developer and UI/UX Designer creating modern digital products that combine thoughtful design with powerful technology.
+            I&apos;m Favour Shaba, a full-stack, web and mobile app developer and UI/UX designer based in Istanbul. I design and build fast, responsive products with React, Next.js, TypeScript and Node.js for startups, businesses and international clients.
           </p>
           <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: '.25s' }}>
-            <a href="#projects" className="btn btn-primary">Explore My Work <ArrowDown size={16} aria-hidden /></a>
-            <a href="#contact" className="btn btn-ghost">Let&apos;s Work Together</a>
+            <a href="#projects" className="btn btn-primary">View My Work <ArrowDown size={16} aria-hidden /></a>
+            <a href="#contact" className="btn btn-ghost">Start a Project</a>
+            {site.email && <a href={`mailto:${site.email}`} className="btn btn-ghost">Email me</a>}
           </div>
-          <div className="rise mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-mist" style={{ animationDelay: '.35s' }}>
+          <p className="rise mt-10 text-sm text-mist" style={{ animationDelay: '.3s' }}>Currently building</p>
+          <ul className="rise mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.32s' }} aria-label="Projects I am building">
+            {projects.map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`} className="chip !text-white/90 transition-colors hover:!border-mint/60 hover:!text-mint">{p.name}</Link></li>)}
+          </ul>
+          <div className="rise mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-mist" style={{ animationDelay: '.35s' }}>
             <ul className="flex flex-wrap gap-2" aria-label="Core technologies">
-              {['React', 'Next.js', 'TypeScript', 'Flutter', 'React Native'].map((t) => <li key={t} className="chip">{t}</li>)}
+              {['React', 'Next.js', 'TypeScript', 'Node.js', 'React Native', 'Flutter'].map((t) => <li key={t} className="chip">{t}</li>)}
             </ul>
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-mint">
               <GithubIcon className="h-4 w-4" /> GitHub<span className="sr-only"> (opens in a new tab)</span>
