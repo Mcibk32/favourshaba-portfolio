@@ -1,4 +1,5 @@
-import { services } from '@/data/site';
+import Link from 'next/link';
+import { projects, services } from '@/data/site';
 import { Icon } from './Icons';
 
 export default function Services() {
@@ -14,6 +15,7 @@ export default function Services() {
               <h3 className="mt-5 font-display text-xl font-semibold">{s.title}</h3>
               <p className="mb-4 mt-2 leading-relaxed text-mist">{s.text}</p>
               <p className="mt-auto border-t border-line pt-4 text-sm text-white/90">{s.benefit}</p>
+              {s.project && <Link href={`/projects/${s.project}/`} className="mt-3 text-sm text-mint hover:underline">Related project: {projects.find((p) => p.slug === s.project)?.name} (in development)</Link>}
             </li>
           ))}
         </ul>

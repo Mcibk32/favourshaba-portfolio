@@ -26,19 +26,10 @@ export default function Projects() {
                     </div>
                     <p className="mt-1 text-sm text-mist">{p.kind} · {p.roleTitle}</p>
                     <p className="mt-3 leading-relaxed text-mist">{p.description}</p>
-                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={p.technologies.length ? 'Technologies used' : 'Focus areas'}>
+                    {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-4 text-xs font-medium uppercase tracking-wide text-mist">{p.techLabel}</p>}
+                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={p.technologies.length ? p.techLabel : 'Focus areas'}>
                       {(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}
                     </ul>
-                    {p.notes.length > 0 && (
-                      <details className="group mt-5 rounded-xl border border-line bg-ink/60 px-4 py-3 text-sm">
-                        <summary className="cursor-pointer list-none font-medium text-white marker:hidden">Design and development notes</summary>
-                        <div className="mt-3 space-y-3 text-mist">
-                          {p.notes.map((n) => (
-                            <div key={n.heading}><p className="font-medium text-white/90">{n.heading}</p><ul className="mt-1 list-disc space-y-1 pl-5">{n.points.map((x) => <li key={x}>{x}</li>)}</ul></div>
-                          ))}
-                        </div>
-                      </details>
-                    )}
                     <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
                       <Link href={`/projects/${p.slug}/`} className="btn btn-primary !py-2">Explore project<ArrowRight size={16} aria-hidden /></Link>
                       <Link href={`/projects/${p.slug}/#gallery`} className="btn btn-ghost !py-2"><Images size={16} aria-hidden />View UI screenshots</Link>

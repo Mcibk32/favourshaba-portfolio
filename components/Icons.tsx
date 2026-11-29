@@ -1,6 +1,6 @@
-import { Code2, Smartphone, Brush, PenTool, GitBranch, Globe, Layers, LayoutDashboard, Wrench, type LucideProps } from 'lucide-react';
+import { Code2, Smartphone, Brush, PenTool, GitBranch, Globe, Layers, LayoutDashboard, Wrench, Server, Database, type LucideProps } from 'lucide-react';
 
-const map = { code: Code2, phone: Smartphone, brush: Brush, pen: PenTool, git: GitBranch, globe: Globe, layers: Layers, dash: LayoutDashboard, wrench: Wrench };
+const map = { code: Code2, phone: Smartphone, brush: Brush, pen: PenTool, git: GitBranch, globe: Globe, layers: Layers, dash: LayoutDashboard, wrench: Wrench, server: Server, database: Database };
 export type IconName = keyof typeof map;
 export function Icon({ name, ...p }: { name: string } & LucideProps) {
   const C = map[name as IconName] ?? Code2;

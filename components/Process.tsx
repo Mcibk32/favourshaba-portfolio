@@ -1,4 +1,4 @@
-import { process } from '@/data/site';
+import { workProcess } from '@/data/site';
 import Reveal from './Reveal';
 
 export default function Process() {
@@ -8,7 +8,7 @@ export default function Process() {
         <h2 id="process-title" className="h2">From Idea to Implementation.</h2>
         <p className="lead">A clear workflow keeps projects predictable, from the first conversation to launch.</p>
         <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {process.map((s, i) => (
+          {workProcess.map((s, i) => (
             <li key={s.title}>
               <Reveal delay={i * 70}>
                 <div className="flex items-center gap-3">
