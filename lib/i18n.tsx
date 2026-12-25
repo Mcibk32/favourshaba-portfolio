@@ -1,8 +1,15 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export type Language = 'en' | 'tr';
+
+export function localizePath(path: string, language: Language) {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (language === 'tr') return clean === '/' ? '/tr' : `/tr${clean}`;
+  return clean;
+}
 
 const translations: Record<string, string> = {
   'Home':'Ana Sayfa',
@@ -426,11 +433,11 @@ type ContextValue = { language: Language; setLanguage: (language: Language) => v
 const LanguageContext = createContext<ContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [language, setLanguageState] = useState<Language>('en');
   useEffect(() => {
-    const saved = window.localStorage.getItem('favourshaba-language');
-    if (saved === 'en' || saved === 'tr') setLanguageState(saved);
-  }, []);
+    setLanguageState(pathname === '/tr' || pathname.startsWith('/tr/') ? 'tr' : 'en');
+  }, [pathname]);
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem('favourshaba-language', language);
