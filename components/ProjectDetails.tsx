@@ -83,7 +83,7 @@ export default function ProjectDetails({ slug }: { slug: string }) {
             <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
               <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">{t('Current status')}</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-accent">{p.status}.</span> {t(p.statusNote.replace(/^(In development|Concept)\.\s*/, ''))}</p></section>
               <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">{t('My role')}</h2><p className="mt-1 text-sm font-medium text-white/90">{p.roleTitle}</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{r}</li>)}</ul></section>
-              <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? p.techLabel : '{t('Focus areas')}'}</h2>
+              <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? p.techLabel : t('Focus areas')}</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}</ul>
                 {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-3 text-xs text-mist">These describe the intended direction, not a finished system.</p>}</section>
               <section className="card p-5" aria-labelledby="links"><h2 id="links" className="font-display text-lg font-semibold">{t('Links')}</h2>
