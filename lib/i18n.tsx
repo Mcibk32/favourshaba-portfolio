@@ -7,8 +7,12 @@ export type Language = 'en' | 'tr';
 
 export function localizePath(path: string, language: Language) {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (language === 'tr') return clean === '/' ? '/tr/' : `/tr${clean}`;
-  return clean;
+  const suffixAt = clean.search(/[?#]/);
+  const pathname = suffixAt < 0 ? clean : clean.slice(0, suffixAt);
+  const suffix = suffixAt < 0 ? '' : clean.slice(suffixAt);
+  const normalized = pathname === '/' ? '/' : pathname.endsWith('/') ? pathname : `${pathname}/`;
+  if (language === 'tr') return normalized === '/' ? `/tr/${suffix}` : `/tr${normalized}${suffix}`;
+  return `${normalized}${suffix}`;
 }
 
 const translations: Record<string, string> = {
