@@ -67,10 +67,10 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
           <ul className="container-x flex flex-col py-3">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={prefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-accent' : 'text-white'}`}>{t(n.label)}</a>
+                <a href={resolvedPrefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-accent' : 'text-white'}`}>{t(n.label)}</a>
               </li>
             ))}
-            <li className="pt-2"><a href={`${prefix}#contact`} onClick={() => setOpen(false)} className="btn btn-primary w-full">{t("Let's Talk")}</a></li>
+            <li className="pt-2"><a href={`${resolvedPrefix}#contact`} onClick={() => setOpen(false)} className="btn btn-primary w-full">{t("Let's Talk")}</a></li>
           </ul>
         </div>
       )}
