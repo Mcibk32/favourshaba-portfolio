@@ -128,7 +128,10 @@ const translations: Record<string, string> = {
   'Software Developer | Technology Entrepreneur | Digital Product Builder':'Yazılım Geliştirici | Teknoloji Girişimcisi | Dijital Ürün Geliştirici',
   'Fintech / marketplace':'Fintek / pazaryeri','Social platform':'Sosyal platform','Business & digital product':'İşletme ve dijital ürün','AI desktop assistant':'Yapay zekâ masaüstü asistanı',
   'Founder & Full-Stack Developer':'Kurucu ve Full-Stack Geliştirici','Founder & Product Developer':'Kurucu ve Ürün Geliştirici','Founder & Digital Product Lead':'Kurucu ve Dijital Ürün Lideri','Creator & Product Developer':'Üretici ve Ürün Geliştirici',
-  'All projects':'Tüm projeler','GitHub profile':'GitHub profili','Let's Talk':'İletişime Geç','Services':'Hizmetler'
+  'All projects':'Tüm projeler','GitHub profile':'GitHub profili','Let\'s Talk':'İletişime Geç','Services':'Hizmetler',
+  'Favour Shaba | Software Developer & Digital Product Builder':'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici',
+  'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.':'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.',
+  'Skip to content':'İçeriğe geç'
 
 
 
