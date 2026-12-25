@@ -554,7 +554,7 @@ const LanguageContext = createContext<ContextValue | null>(null);
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [language, setLanguageState] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>(() => pathname === '/tr' || pathname.startsWith('/tr/') ? 'tr' : 'en');
   useEffect(() => {
     const isTurkishPath = pathname === '/tr' || pathname.startsWith('/tr/');
     if (isTurkishPath) {
