@@ -1,13 +1,13 @@
 'use client';
 import { ArrowDown } from 'lucide-react';
-import { useLanguage } from '@/lib/i18n';
+import { localizePath, useLanguage } from '@/lib/i18n';
 import Link from 'next/link';
 import { projects, site } from '@/data/site';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import Portrait from './Portrait';
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="home" className="relative overflow-hidden pb-20 pt-28 sm:pt-36" aria-labelledby="hero-title">
       <div className="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
@@ -34,7 +34,7 @@ export default function Hero() {
           </div>
           <p className="rise mt-10 text-xs font-medium uppercase tracking-wider text-mist" style={{ animationDelay: '.34s' }}>{t('Currently building')}</p>
           <ul className="rise mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.36s' }} aria-label="Projects I am building">
-            {projects.map((p) => <li key={p.slug}><Link href={`/projects/${p.slug}/`} className="chip !text-white/90 transition-colors hover:!border-accent/60 hover:!text-accent">{p.name}</Link></li>)}
+            {projects.map((p) => <li key={p.slug}><Link href={localizePath(`/projects/${p.slug}/`, language)} className="chip !text-white/90 transition-colors hover:!border-accent/60 hover:!text-accent">{p.name}</Link></li>)}
           </ul>
         </div>
         <div className="order-1 lg:order-2"><Portrait /></div>
