@@ -3,8 +3,8 @@ import { nav, site } from '@/data/site';
 import { useLanguage } from '@/lib/i18n';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
-export default function Footer({
-  const { t } = useLanguage(); prefix = '' }: { prefix?: string }) {
+export default function Footer({ prefix = '' }: { prefix?: string }) {
+  const { t } = useLanguage();
   return (
     <footer className="border-t border-line bg-panel/50">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_auto]">
