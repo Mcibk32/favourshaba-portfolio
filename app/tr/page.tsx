@@ -4,10 +4,10 @@ import Home from '../page';
 export const metadata: Metadata = {
   title: 'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici',
   description: 'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.',
-  alternates: { canonical: '/tr', languages: { en: '/', tr: '/tr' } },
+  alternates: { canonical: '/tr/', languages: { en: '/', tr: '/tr/' } },
   openGraph: {
     type: 'website',
-    url: 'https://www.favourshaba.dev/tr',
+    url: 'https://www.favourshaba.dev/tr/',
     siteName: 'Favour Shaba',
     title: 'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici',
     description: 'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.',
