@@ -38,7 +38,7 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
       <nav aria-label={t('Main')} className="container-x flex h-16 items-center justify-between">
-        <a href={`${resolvedPrefix}#home`} className="font-display text-lg font-semibold tracking-tight" aria-label={`${site.name} — home`}>
+        <a href={`${resolvedPrefix}#home`} className="font-display text-lg font-semibold tracking-tight" aria-label={`${site.name} — ${t("Home")}`}>
           Favour<span className="text-accent">.</span>Shaba
         </a>
         <ul className="hidden items-center gap-1 lg:flex">
