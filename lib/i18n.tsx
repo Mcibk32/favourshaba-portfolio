@@ -192,8 +192,7 @@ const translations: Record<string, string> = {
   'GitHub profile':'GitHub profili',
   'Services':'Hizmetler',
   'Favour Shaba | Software Developer & Digital Product Builder':'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici',
-  'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.':'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.'
-
+  'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.':'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.',
   'Checkscrow is an escrow platform for buyers and sellers in Nigeria. A trade holds the buyer’s payment until the order is confirmed, so both sides can see what has happened and what comes next.':'Checkscrow, Nijerya’daki alıcı ve satıcılar için bir emanet ödeme platformudur. İşlem boyunca alıcının ödemesi sipariş onaylanana kadar tutulur; böylece her iki taraf da süreci ve sonraki adımları görebilir.',
   'Make an escrow process feel simple and trustworthy to first-time users, with a single clear screen for each trade.':'Emanet ödeme sürecini ilk kez kullananlar için bile basit ve güvenilir hâle getirmek; her işlem için tek ve anlaşılır bir ekran sunmak.',
   'Buying and selling online often depends on trust between people who have never met. Paying first leaves the buyer exposed, and delivering first leaves the seller exposed.':'İnternetten alışveriş, çoğu zaman daha önce tanışmamış kişiler arasındaki güvene dayanır. Önce ödeme yapmak alıcıyı, önce ürünü göndermek ise satıcıyı riske atar.',
@@ -233,11 +232,14 @@ const translations: Record<string, string> = {
   'Communication automation workflows':'İletişim otomasyonu iş akışları',
   'AI integration':'Yapay zekâ entegrasyonu',
   'A desktop interface with clear listening feedback, call controls and voice settings':'Açık dinleme geri bildirimi, arama kontrolleri ve ses ayarları içeren masaüstü arayüzü',
-,
-  'Enlarge':'Büyüt','Screenshot viewer':'Ekran görüntüsü görüntüleyici','Close viewer':'Görüntüleyiciyi kapat','Previous':'Önceki','Next':'Sonraki',
-  'Screenshot':'Ekran görüntüsü','UI Concept':'Arayüz konsepti',
-  'The link may be broken or the page may have moved.':'Bağlantı bozuk olabilir veya sayfa taşınmış olabilir.',
-  'Back to the portfolio':'Portfolyoya dön'
+  'Enlarge':'Büyüt',
+  'Screenshot viewer':'Ekran görüntüsü görüntüleyici',
+  'Close viewer':'Görüntüleyiciyi kapat',
+  'Previous':'Önceki',
+  'Next':'Sonraki',
+  'Screenshot':'Ekran görüntüsü',
+  'UI Concept':'Arayüz konsepti'
+
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
