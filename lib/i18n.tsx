@@ -543,6 +543,9 @@ const translations: Record<string, string> = {
   'One API for web and mobile':'Web ve mobil için tek API',
   'Role-based admin access':'Rol tabanlı yönetici erişimi',
   'Audit and activity logging':'Denetim ve etkinlik kayıtları'
+,
+  'Community ▾':'Topluluk ▾',
+  'Sample community':'Örnek topluluk'
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
