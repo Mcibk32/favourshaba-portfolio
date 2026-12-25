@@ -91,7 +91,7 @@ export default function Contact() {
             {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><LinkedinIcon className="h-[18px] w-[18px]" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>}
           </ul>
         </div>
-        <form onSubmit={onSubmit} noValidate className="card space-y-5 p-6 sm:p-8" aria-label="Contact form">
+        <form onSubmit={onSubmit} noValidate className="card space-y-5 p-6 sm:p-8" aria-label={t('Contact form')}>
           {status === 'success' ? (
             <div role="status" className="py-8 text-center">
               <CheckCircle2 className="mx-auto text-accent" size={40} aria-hidden />
@@ -109,14 +109,14 @@ export default function Contact() {
               <div><label htmlFor="c-message" className="block text-sm">{t('Message')}</label><textarea id="c-message" rows={6} required placeholder={t('Tell me about your goals, timeline and anything else that helps.')} {...common('message')} />{fieldError('message')}</div>
               {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
               <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
-                <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+                <label>{t('Leave this empty')}<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
               {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />}
               <button type="submit" disabled={status === 'loading'} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">
                 {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />{t('Sending…')}</> : <><Send size={16} aria-hidden />{t('Send message')}</>}
               </button>
               <div role="alert" aria-live="assertive">
-                {status === 'error' && <p className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /><span>{notice}{site.email && <> You can also email me at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</span></p>}
+                {status === 'error' && <p className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /><span>{notice}{site.email && <> {t('You can also email me at ')}<a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</span></p>}
               </div>
             </>
           )}
