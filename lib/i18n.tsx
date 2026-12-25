@@ -520,6 +520,10 @@ const translations: Record<string, string> = {
   'Design preview, not a live product screen':'Canlı ürün ekranı değil, tasarım önizlemesi',
   'Developer note (hidden in production): formal roles, education and certifications go in':'Geliştirici notu (üretimde gizlidir): resmi görevler, eğitim ve sertifikalar şuraya eklenir:',
   'open project details':'proje ayrıntılarını aç'
+,
+  'Footer navigation':'Alt bilgi gezinmesi',
+  '(opens in a new tab)':'(yeni sekmede açılır)',
+  'March 2026':'Mart 2026','August 2026':'Ağustos 2026','November 2026':'Kasım 2026'
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
