@@ -7,7 +7,7 @@ export type Language = 'en' | 'tr';
 
 export function localizePath(path: string, language: Language) {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (language === 'tr') return clean === '/' ? '/tr' : `/tr${clean}`;
+  if (language === 'tr') return clean === '/' ? '/tr/' : `/tr${clean}`;
   return clean;
 }
 
