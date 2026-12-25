@@ -29,11 +29,11 @@ export default function Hero() {
             <a href="#contact" className="btn btn-ghost">{t("Let's Work Together")}</a>
           </div>
           <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-mist" style={{ animationDelay: '.3s' }}>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent"><GithubIcon className="h-4 w-4" />GitHub<span className="sr-only"> (opens in a new tab)</span></a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent"><GithubIcon className="h-4 w-4" />GitHub<span className="sr-only"> {t("(opens in a new tab)")}</span></a>
             {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-accent"><LinkedinIcon className="h-4 w-4" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>}
           </div>
           <p className="rise mt-10 text-xs font-medium uppercase tracking-wider text-mist" style={{ animationDelay: '.34s' }}>{t('Currently building')}</p>
-          <ul className="rise mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.36s' }} aria-label="Projects I am building">
+          <ul className="rise mt-2 flex flex-wrap gap-2" style={{ animationDelay: '.36s' }} aria-label={t("Currently building")}>
             {projects.map((p) => <li key={p.slug}><Link href={localizePath(`/projects/${p.slug}/`, language)} className="chip !text-white/90 transition-colors hover:!border-accent/60 hover:!text-accent">{p.name}</Link></li>)}
           </ul>
         </div>
