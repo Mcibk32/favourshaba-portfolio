@@ -98,12 +98,12 @@ export default function ProjectDetails({ slug }: { slug: string }) {
             </aside>
           </div>
 
-          <section className="card mt-16 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center" aria-label="Work with me">
+          <section className="card mt-16 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center" aria-label={t("Why Work With Me")}>
             <p className="max-w-xl text-lg">{t("Need a similar product designed and built? I'd be glad to talk it through.")}</p>
             <Link href={localizePath("/#contact", language)} className="btn btn-primary">{t('Start a project')}<ArrowRight size={16} aria-hidden /></Link>
           </section>
 
-          <nav aria-label="Other projects" className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+          <nav aria-label={t("Other projects")} className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
             <Link href={localizePath(`/projects/${prev.slug}/`, language)} className="card flex items-center gap-3 p-4 transition-colors hover:border-accent/50"><ArrowLeft size={18} className="text-accent" aria-hidden /><span><span className="block text-xs text-mist">{t('Previous project')}</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
             <Link href={localizePath(`/projects/${next.slug}/`, language)} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-accent/50"><span><span className="block text-xs text-mist">{t('Next project')}</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-accent" aria-hidden /></Link>
           </nav>
