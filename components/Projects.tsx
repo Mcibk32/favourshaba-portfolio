@@ -19,12 +19,12 @@ export default function Projects() {
             <li key={p.slug}>
               <Reveal delay={(i % 2) * 90} className="h-full">
                 <article className="card flex h-full flex-col overflow-hidden transition-colors hover:border-accent/50">
-                  <Link href={localizePath(`/projects/${p.slug}/`, language)} className="group block shrink-0 overflow-hidden border-b border-line bg-[#0D1626]" aria-label={`${p.name}: open project details`}>
+                  <Link href={localizePath(`/projects/${p.slug}/`, language)} className="group block shrink-0 overflow-hidden border-b border-line bg-[#0D1626]" aria-label={`${p.name}: ${t("Explore project")}`}>
                     <div className="transition-transform duration-500 group-hover:scale-[1.02]"><ShotView slug={p.slug} shot={p.shots[0]} /></div>
                   </Link>
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-2xl font-semibold"><Link href={`/projects/${p.slug}/`} className="hover:text-accent">{p.name}</Link></h3>
+                      <h3 className="font-display text-2xl font-semibold"><Link href={localizePath(`/projects/${p.slug}/`, language)} className="hover:text-accent">{p.name}</Link></h3>
                       <span className="chip !border-accent/40 !text-accent">{t(p.status)}</span>
                     </div>
                     <p className="mt-1 text-sm text-mist">{t(p.kind)} · {t(p.roleTitle)}</p>
@@ -34,7 +34,7 @@ export default function Projects() {
                       {(p.technologies.length ? p.technologies : p.focus).map((item) => <li key={item} className="chip">{t(item)}</li>)}
                     </ul>
                     <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
-                      <Link href={`/projects/${p.slug}/`} className="btn btn-primary !py-2">{t('Explore project')}<ArrowRight size={16} aria-hidden /></Link>
+                      <Link href={localizePath(`/projects/${p.slug}/`, language)} className="btn btn-primary !py-2">{t('Explore project')}<ArrowRight size={16} aria-hidden /></Link>
                       <Link href={localizePath(`/projects/${p.slug}/#gallery`, language)} className="btn btn-ghost !py-2"><Images size={16} aria-hidden />{t('View UI screenshots')}</Link>
                       {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><GithubIcon className="h-4 w-4" />{t('GitHub')}</a>}
                       {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><ExternalLink size={16} aria-hidden />{t('View live project')}</a>}
