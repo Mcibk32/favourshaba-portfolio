@@ -12,10 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en: `${site.domain}/`, tr: `${site.domain}/tr/` } },
     },
     {
-      url: `${site.domain}/tr`,
+      url: `${site.domain}/tr/`,
       changeFrequency: 'monthly',
       priority: 1,
-      alternates: { languages: { en: `${site.domain}/`, tr: `${site.domain}/tr` } },
+      alternates: { languages: { en: `${site.domain}/`, tr: `${site.domain}/tr/` } },
     },
     ...projects.flatMap((p) => [
       {
