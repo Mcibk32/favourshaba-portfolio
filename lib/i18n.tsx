@@ -254,13 +254,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language;
     window.localStorage.setItem('favourshaba-language', language);
-    document.title = language === 'tr'
-      ? 'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici'
-      : 'Favour Shaba | Software Developer & Digital Product Builder';
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.setAttribute('content', language === 'tr'
-      ? 'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.'
-      : 'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.');
+    if (window.location.pathname === '/') {
+      document.title = language === 'tr'
+        ? 'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici'
+        : 'Favour Shaba | Software Developer & Digital Product Builder';
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.setAttribute('content', language === 'tr'
+        ? 'React, Next.js, TypeScript, Node.js ve PostgreSQL ile web uygulamaları ve dijital ürünler geliştiren yazılım geliştiricisi ve teknoloji girişimcisi.'
+        : 'Software developer and technology entrepreneur building web applications and digital products with React, Next.js, TypeScript, Node.js and PostgreSQL.');
+    }
   }, [language]);
   const value = useMemo(() => ({
     language,
