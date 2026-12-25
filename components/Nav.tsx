@@ -12,7 +12,7 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
   const { language, t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
-  const resolvedPrefix = language === 'tr' ? (prefix ? `/tr${prefix}` : '/tr') : prefix;
+  const resolvedPrefix = language === 'tr' ? (prefix ? `/tr${prefix}` : '/tr/') : prefix;
   const changeLanguage = () => {
     const next = language === 'en' ? 'tr' : 'en';
     const englishPath = pathname === '/tr' ? '/' : pathname.startsWith('/tr/') ? pathname.slice(3) : pathname;
