@@ -87,7 +87,7 @@ export default function Contact() {
           <p className="lead">{t("Whether you're starting a new project, improving an existing product or looking for a developer to join your team, I'd be happy to discuss the opportunity.")}</p>
           <ul className="mt-8 space-y-3 text-mist">
             {site.email && <li><a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 hover:text-accent"><Mail size={18} aria-hidden />{site.email}</a></li>}
-            <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> {t("(opens in a new tab)")}</span></a></li>
             {site.linkedin && <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><LinkedinIcon className="h-[18px] w-[18px]" />LinkedIn<span className="sr-only"> (opens in a new tab)</span></a></li>}
           </ul>
         </div>
