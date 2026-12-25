@@ -51,8 +51,8 @@ export default function Experience() {
                 <li key={j.title} className="relative">
                   <span className="absolute -left-[1.9rem] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
                   <p className="text-sm text-mist">{j.date}</p>
-                  <h4 className="mt-0.5 font-medium">{j.title}</h4>
-                  <p className="mt-1 text-mist">{j.text}</p>
+                  <h4 className="mt-0.5 font-medium">{t(j.title)}</h4>
+                  <p className="mt-1 text-mist">{t(j.text)}</p>
                   <a href={j.href} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">{t('View on GitHub')} <ExternalLink size={13} aria-hidden /><span className="sr-only"> (opens in a new tab)</span></a>
                 </li>
               ))}
