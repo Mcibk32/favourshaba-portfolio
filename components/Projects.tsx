@@ -13,7 +13,7 @@ export default function Projects() {
     <section id="projects" className="section border-t border-line/60" aria-labelledby="projects-title">
       <div className="container-x">
         <h2 id="projects-title" className="h2">{t('Featured Projects')}</h2>
-        <p className="lead">Four products I&apos;m designing and building. {projects.every((p) => p.status !== 'Completed') ? 'All four are still in development, and none is presented as a launched product.' : 'Each one shows its current status.'} Links appear only where they exist, and any interface not yet captured from the real application is labelled as a UI concept.</p>
+        <p className="lead">{t("Four products I'm designing and building. ")}{projects.every((p) => p.status !== 'Completed') ? t('All four are still in development, and none is presented as a launched product.') : t('Each one shows its current status.')} {t('Links appear only where they exist, and any interface not yet captured from the real application is labelled as a UI concept.')}</p>
         <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <li key={p.slug}>
