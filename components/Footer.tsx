@@ -1,6 +1,6 @@
 'use client';
 import { nav, site } from '@/data/site';
-import { localizePath, useLanguage } from '@/lib/i18n';
+import { useLanguage } from '@/lib/i18n';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 export default function Footer({ prefix = '' }: { prefix?: string }) {
