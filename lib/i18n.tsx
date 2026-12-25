@@ -106,7 +106,30 @@ const translations: Record<string, string> = {
   'The screens below are UI concepts that show the intended design; they are not screenshots of the running application. The payment and escrow functionality described here is part of ongoing development and should not be read as a launched product.':'Aşağıdaki ekranlar hedeflenen tasarımı gösteren arayüz konseptleridir; çalışan uygulamadan alınmış ekran görüntüleri değildir. Burada açıklanan ödeme ve emanet işlevleri geliştirme sürecindedir ve yayına alınmış bir ürün olarak değerlendirilmemelidir.',
   'The screens below are UI concepts for the planned interface; they are not screenshots of a working product. The architecture described here is planned; it is not a completed production system.':'Aşağıdaki ekranlar planlanan arayüzün konseptleridir; çalışan bir üründen alınmış ekran görüntüleri değildir. Açıklanan mimari planlanmaktadır ve tamamlanmış bir üretim sistemi değildir.',
   'The screens below are UI concepts using the navy and gold direction; they are not a finished website or a custom software platform.':'Aşağıdaki ekranlar lacivert ve altın renk yönünü kullanan arayüz konseptleridir; tamamlanmış bir web sitesi veya özel yazılım platformu değildir.',
-  'The screens below are UI concepts; the features they show are not claimed to be working yet. The roadmap features are planned; the complete application is not finished.':'Aşağıdaki ekranlar arayüz konseptleridir; gösterdikleri özelliklerin çalıştığı iddia edilmemektedir. Yol haritasındaki özellikler planlanmıştır; uygulama henüz tamamlanmamıştır.'
+  'The screens below are UI concepts; the features they show are not claimed to be working yet. The roadmap features are planned; the complete application is not finished.':'Aşağıdaki ekranlar arayüz konseptleridir; gösterdikleri özelliklerin çalıştığı iddia edilmemektedir. Yol haritasındaki özellikler planlanmıştır; uygulama henüz tamamlanmamıştır.',
+  'Website Development':'Web Sitesi Geliştirme',
+  'Fast, responsive websites and landing pages built with React and Next.js.':'React ve Next.js ile geliştirilen hızlı ve duyarlı web siteleri ve açılış sayfaları.',
+  'A professional online presence that works on every device.':'Her cihazda çalışan profesyonel bir çevrimiçi varlık.',
+  'Web Application Development':'Web Uygulaması Geliştirme',
+  'Interactive web applications with Node.js and PostgreSQL back ends: accounts, payments, dashboards and workflows.':'Node.js ve PostgreSQL arka ucuyla hesaplar, ödemeler, panolar ve iş akışları içeren etkileşimli web uygulamaları.',
+  'Software shaped around how your business actually works.':'İşletmenizin gerçek çalışma biçimine göre tasarlanmış yazılım.',
+  'Software Product Development':'Yazılım Ürünü Geliştirme',
+  'From product idea to a working system: interface, API, database and deployment, built and iterated in stages.':'Ürün fikrinden çalışan sisteme: arayüz, API, veritabanı ve dağıtım; aşamalı olarak geliştirilir ve iyileştirilir.',
+  'One person accountable for the whole product, end to end.':'Ürünün başından sonuna kadar sorumluluk alan tek bir geliştirici.',
+  'Business Website Development':'İşletme Web Sitesi Geliştirme',
+  'Clear, trustworthy websites that present your services, answer common questions and make it easy to get in touch.':'Hizmetlerinizi tanıtan, sık sorulan soruları yanıtlayan ve iletişimi kolaylaştıran açık ve güvenilir web siteleri.',
+  'Visitors understand what you offer and how to reach you.':'Ziyaretçiler ne sunduğunuzu ve size nasıl ulaşacaklarını anlar.',
+  'UI Implementation':'Arayüz Uygulama',
+  'Turning designs and wireframes into accessible, pixel-careful interfaces with Tailwind CSS and React.':'Tasarım ve taslakları Tailwind CSS ve React ile erişilebilir, ayrıntılara özen gösteren arayüzlere dönüştürmek.',
+  'Designs that survive the move into real code.':'Gerçek koda aktarılırken tasarım bütünlüğünü koruyan arayüzler.',
+  'Technical Consulting':'Teknik Danışmanlık',
+  'Practical advice on architecture, technology choices and delivery for early-stage digital products.':'Erken aşamadaki dijital ürünler için mimari, teknoloji seçimi ve teslimat konusunda pratik danışmanlık.',
+  'Sound technical decisions before money is spent on code.':'Kod geliştirmeye bütçe ayırmadan önce doğru teknik kararlar.',
+  'Software Developer | Technology Entrepreneur | Digital Product Builder':'Yazılım Geliştirici | Teknoloji Girişimcisi | Dijital Ürün Geliştirici',
+  'Fintech / marketplace':'Fintek / pazaryeri','Social platform':'Sosyal platform','Business & digital product':'İşletme ve dijital ürün','AI desktop assistant':'Yapay zekâ masaüstü asistanı',
+  'Founder & Full-Stack Developer':'Kurucu ve Full-Stack Geliştirici','Founder & Product Developer':'Kurucu ve Ürün Geliştirici','Founder & Digital Product Lead':'Kurucu ve Dijital Ürün Lideri','Creator & Product Developer':'Üretici ve Ürün Geliştirici',
+  'All projects':'Tüm projeler','GitHub profile':'GitHub profili','Let's Talk':'İletişime Geç','Services':'Hizmetler'
+
 
 
 };
