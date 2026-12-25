@@ -64,7 +64,7 @@ export default function Projects() {
                     <h3 className="font-display text-2xl font-semibold">TechTalk English</h3>
                     <span className="chip !border-accent/40 !text-accent">{isTurkish ? 'Çevrimdışı hazır' : 'Offline-ready'}</span>
                   </div>
-                  <p className="mt-1 text-sm text-mist">{isTurkish ? 'London Language Academy · 10–12 dakikalık ders' : 'London Language Academy · 10–12 minute lesson'}</p>
+                  <p className="mt-1 text-sm text-mist">{isTurkish ? 'Etkileşimli İngilizce dersi · 10–12 dakika' : 'Interactive English lesson · 10–12 minutes'}</p>
                   <p className="mt-3 leading-relaxed text-mist">{isTurkish ? 'Öğrencilerin teknoloji kelimelerini öğrendiği, eşleştirme yaptığı, kısa bir sınava katıldığı ve konuşma pratiği yaptığı kısa, etkileşimli bir İngilizce dersi.' : 'A short, interactive English lesson where learners explore technology vocabulary, play a matching game, take a quick quiz and practise speaking.'}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {(isTurkish ? ['Kelime bilgisi', 'Eşleştirme oyunu', 'Kısa sınav', 'Konuşma pratiği'] : ['Vocabulary', 'Matching game', 'Quick quiz', 'Speaking practice']).map((item) => <li key={item} className="chip">{item}</li>)}
