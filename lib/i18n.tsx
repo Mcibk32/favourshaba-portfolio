@@ -233,6 +233,11 @@ const translations: Record<string, string> = {
   'Communication automation workflows':'İletişim otomasyonu iş akışları',
   'AI integration':'Yapay zekâ entegrasyonu',
   'A desktop interface with clear listening feedback, call controls and voice settings':'Açık dinleme geri bildirimi, arama kontrolleri ve ses ayarları içeren masaüstü arayüzü',
+,
+  'Enlarge':'Büyüt','Screenshot viewer':'Ekran görüntüsü görüntüleyici','Close viewer':'Görüntüleyiciyi kapat','Previous':'Önceki','Next':'Sonraki',
+  'Screenshot':'Ekran görüntüsü','UI Concept':'Arayüz konsepti',
+  'The link may be broken or the page may have moved.':'Bağlantı bozuk olabilir veya sayfa taşınmış olabilir.',
+  'Back to the portfolio':'Portfolyoya dön'
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
