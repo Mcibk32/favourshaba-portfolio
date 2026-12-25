@@ -15,6 +15,7 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
   const resolvedPrefix = language === 'tr' ? (prefix ? `/tr${prefix}` : '/tr/') : prefix;
   const changeLanguage = () => {
     const next = language === 'en' ? 'tr' : 'en';
+    window.localStorage.setItem('favourshaba-language', next);
     const englishPath = pathname === '/tr' ? '/' : pathname.startsWith('/tr/') ? pathname.slice(3) : pathname;
     router.push(localizePath(englishPath, next));
   };
