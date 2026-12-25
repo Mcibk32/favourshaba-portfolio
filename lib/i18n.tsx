@@ -495,6 +495,31 @@ const translations: Record<string, string> = {
   'Subject is too long (120 characters maximum).':'Konu çok uzun (en fazla 120 karakter).',
   'Please write at least 20 characters so I understand your request.':'Talebinizi anlayabilmem için lütfen en az 20 karakter yazın.',
   'Message is too long (4000 characters maximum).':'Mesaj çok uzun (en fazla 4000 karakter).'
+  'Destination one':'Birinci destinasyon',
+  'Destination two':'İkinci destinasyon',
+  'Destination three':'Üçüncü destinasyon',
+  'Full name':'Ad soyad',
+  'Email address':'E-posta adresi',
+  'I am interested in…':'İlgilendiğim konu…',
+  '✉ Email':'✉ E-posta',
+  '☎ Phone':'☎ Telefon',
+  '⌖ Office':'⌖ Ofis',
+  'Conversations':'Görüşmeler',
+  'Calls':'Aramalar',
+  'Start listening':'Dinlemeyi başlat',
+  'New conversation':'Yeni görüşme',
+  'Open settings':'Ayarları aç',
+  'Mute':'Sessize al',
+  'Hold':'Beklet',
+  'Notes':'Notlar',
+  'Voice one':'Birinci ses',
+  'Voice two':'İkinci ses',
+  'Voice three':'Üçüncü ses',
+  'Start listening with a shortcut':'Kısayolla dinlemeyi başlat',
+  'Show live transcript':'Canlı konuşma metnini göster',
+  'Design preview, not a live product screen':'Canlı ürün ekranı değil, tasarım önizlemesi',
+  'Developer note (hidden in production): formal roles, education and certifications go in':'Geliştirici notu (üretimde gizlidir): resmi görevler, eğitim ve sertifikalar şuraya eklenir:',
+  'open project details':'proje ayrıntılarını aç'
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
