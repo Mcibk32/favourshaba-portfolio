@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useLanguage } from '@/lib/i18n';
+import { localizePath, useLanguage } from '@/lib/i18n';
 import { ArrowRight, ExternalLink, FileText, Images } from 'lucide-react';
 import { projects } from '@/data/site';
 import { GithubIcon } from './Icons';
@@ -8,7 +8,7 @@ import ShotView from './ShotView';
 import Reveal from './Reveal';
 
 export default function Projects() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="projects" className="section border-t border-line/60" aria-labelledby="projects-title">
       <div className="container-x">
@@ -19,7 +19,7 @@ export default function Projects() {
             <li key={p.slug}>
               <Reveal delay={(i % 2) * 90} className="h-full">
                 <article className="card flex h-full flex-col overflow-hidden transition-colors hover:border-accent/50">
-                  <Link href={`/projects/${p.slug}/`} className="group block shrink-0 overflow-hidden border-b border-line bg-[#0D1626]" aria-label={`${p.name}: open project details`}>
+                  <Link href={localizePath(`/projects/${p.slug}/`, language)} className="group block shrink-0 overflow-hidden border-b border-line bg-[#0D1626]" aria-label={`${p.name}: open project details`}>
                     <div className="transition-transform duration-500 group-hover:scale-[1.02]"><ShotView slug={p.slug} shot={p.shots[0]} /></div>
                   </Link>
                   <div className="flex flex-1 flex-col p-6">
@@ -35,7 +35,7 @@ export default function Projects() {
                     </ul>
                     <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
                       <Link href={`/projects/${p.slug}/`} className="btn btn-primary !py-2">{t('Explore project')}<ArrowRight size={16} aria-hidden /></Link>
-                      <Link href={`/projects/${p.slug}/#gallery`} className="btn btn-ghost !py-2"><Images size={16} aria-hidden />{t('View UI screenshots')}</Link>
+                      <Link href={localizePath(`/projects/${p.slug}/#gallery`, language)} className="btn btn-ghost !py-2"><Images size={16} aria-hidden />{t('View UI screenshots')}</Link>
                       {p.github && <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><GithubIcon className="h-4 w-4" />{t('GitHub')}</a>}
                       {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-mist hover:text-accent"><ExternalLink size={16} aria-hidden />{t('View live project')}</a>}
                       {p.caseStudyUrl && <a href={p.caseStudyUrl} className="inline-flex items-center gap-2 text-mist hover:text-accent"><FileText size={16} aria-hidden />{t('Case study')}</a>}
