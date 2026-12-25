@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: site.seoTitle,
   description: site.seoDescription,
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { en: '/', tr: '/tr' } },
   authors: [{ name: site.name, url: site.domain }],
   openGraph: {
     type: 'website', url: site.domain, siteName: site.name, title: site.seoTitle, description: site.seoDescription,
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         sameAs: [site.github, site.linkedin].filter(Boolean),
         ...(site.email ? { email: site.email } : {}),
       },
-      { '@type': 'WebSite', '@id': `${site.domain}/#website`, url: site.domain, name: `${site.name} — Portfolio`, inLanguage: 'en', publisher: { '@id': `${site.domain}/#person` } },
+      { '@type': 'WebSite', '@id': `${site.domain}/#website`, url: site.domain, name: `${site.name} — Portfolio`, inLanguage: ['en', 'tr'], publisher: { '@id': `${site.domain}/#person` } },
     ],
   };
   return (
