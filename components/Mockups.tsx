@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+'use client';
+import { Children, cloneElement, isValidElement, type ReactNode } from 'react';
+import { useLanguage } from '@/lib/i18n';
 import Scaled from './Scaled';
 
 /**
@@ -6,6 +8,26 @@ import Scaled from './Scaled';
  * They are NOT screenshots of working software and are always labelled "UI Concept".
  * Sample names and values are placeholders. When a real screenshot exists, set `image` on the shot in data/site.ts.
  */
+
+function LocalizedMockupText({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
+  const localize = (node: ReactNode): ReactNode => {
+    if (typeof node === 'string') {
+      const trimmed = node.trim();
+      if (!trimmed) return node;
+      const leading = node.slice(0, node.indexOf(trimmed));
+      const trailing = node.slice(node.indexOf(trimmed) + trimmed.length);
+      return leading + t(trimmed) + trailing;
+    }
+    if (Array.isArray(node)) return Children.map(node, (child) => localize(child));
+    if (isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined) {
+      return cloneElement(node, undefined, localize(node.props.children));
+    }
+    return node;
+  };
+  return <>{localize(children)}</>;
+}
+
 export const DESKTOP = { w: 640, h: 400 };
 export const PHONE = { w: 300, h: 620 };
 
@@ -16,7 +38,7 @@ function Win({ bg, children }: { bg: string; children: ReactNode }) {
         {[0, 1, 2].map((i) => <i key={i} className="h-2 w-2 rounded-full bg-white/25" />)}
         <span className="ml-3 rounded bg-white/10 px-6 py-px text-[9px] text-white/50">UI concept</span>
       </div>
-      <div className="min-h-0 flex-1">{children}</div>
+      <div className="min-h-0 flex-1"><LocalizedMockupText>{children}</LocalizedMockupText></div>
     </div>
   );
 }
@@ -24,7 +46,7 @@ function Phone({ bg, children }: { bg: string; children: ReactNode }) {
   return (
     <div className="h-full w-full overflow-hidden rounded-[38px] border-[7px] border-[#1c1f26] text-white" style={{ background: bg }}>
       <div className="mx-auto mt-1.5 h-4 w-20 rounded-full bg-black" />
-      <div className="px-4 pt-3">{children}</div>
+      <div className="px-4 pt-3"><LocalizedMockupText>{children}</LocalizedMockupText></div>
     </div>
   );
 }

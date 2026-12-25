@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ExternalLink, FileText } from 'lucide-react';
 import { projects, site } from '@/data/site';
-import { useLanguage } from '@/lib/i18n';
+import { localizePath, useLanguage } from '@/lib/i18n';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Gallery from '@/components/Gallery';
@@ -11,7 +11,7 @@ import { GithubIcon } from '@/components/Icons';
 const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 id={id} className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{children}</h2>;
 
 export default function ProjectDetails({ slug }: { slug: string }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const i = projects.findIndex((x) => x.slug === slug);
   if (i < 0) return null;
   const p = projects[i];
@@ -23,11 +23,11 @@ export default function ProjectDetails({ slug }: { slug: string }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'CreativeWork', name: p.name, description: p.description, url: `${site.domain}/projects/${p.slug}/`, creator: { '@id': `${site.domain}/#person` } },
+      { '@type': 'CreativeWork', name: p.name, description: p.description, url: `${site.domain}${localizePath(`/projects/${p.slug}/`, language)}`, creator: { '@id': `${site.domain}/#person` } },
       { '@type': 'BreadcrumbList', itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.domain}/` },
-        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.domain}/#projects` },
-        { '@type': 'ListItem', position: 3, name: p.name, item: `${site.domain}/projects/${p.slug}/` },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.domain}${localizePath('/', language)}` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.domain}${localizePath('/#projects', language)}` },
+        { '@type': 'ListItem', position: 3, name: p.name, item: `${site.domain}${localizePath(`/projects/${p.slug}/`, language)}` },
       ] },
     ],
   };
@@ -37,7 +37,7 @@ export default function ProjectDetails({ slug }: { slug: string }) {
       <Nav prefix="/" current="#projects" />
       <main id="main" className="pb-24 pt-28">
         <div className="container-x">
-          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-mist hover:text-accent"><ArrowLeft size={16} aria-hidden />{t('All projects')}</Link>
+          <Link href={localizePath("/#projects", language)} className="inline-flex items-center gap-2 text-sm text-mist hover:text-accent"><ArrowLeft size={16} aria-hidden />{t('All projects')}</Link>
           <header className="mt-6 max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{p.name}</h1>
@@ -83,8 +83,8 @@ export default function ProjectDetails({ slug }: { slug: string }) {
             <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
               <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">{t('Current status')}</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-accent">{t(p.status)}.</span> {t(p.statusNote)}</p></section>
               <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">{t('My role')}</h2><p className="mt-1 text-sm font-medium text-white/90">{t(p.roleTitle)}</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{t(r)}</li>)}</ul></section>
-              <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? p.techLabel : t('Focus areas')}</h2>
-                <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}</ul>
+              <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{t(p.technologies.length ? p.techLabel : 'Focus areas')}</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((item) => <li key={item} className="chip">{t(item)}</li>)}</ul>
                 {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-3 text-xs text-mist">{t('These describe the intended direction, not a finished system.')}</p>}</section>
               <section className="card p-5" aria-labelledby="links"><h2 id="links" className="font-display text-lg font-semibold">{t('Links')}</h2>
                 {p.github || p.liveUrl || p.caseStudyUrl ? (
@@ -98,14 +98,14 @@ export default function ProjectDetails({ slug }: { slug: string }) {
             </aside>
           </div>
 
-          <section className="card mt-16 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center" aria-label="Work with me">
+          <section className="card mt-16 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center" aria-label={t("Why Work With Me")}>
             <p className="max-w-xl text-lg">{t("Need a similar product designed and built? I'd be glad to talk it through.")}</p>
-            <Link href="/#contact" className="btn btn-primary">{t('Start a project')}<ArrowRight size={16} aria-hidden /></Link>
+            <Link href={localizePath("/#contact", language)} className="btn btn-primary">{t('Start a project')}<ArrowRight size={16} aria-hidden /></Link>
           </section>
 
-          <nav aria-label="Other projects" className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
-            <Link href={`/projects/${prev.slug}/`} className="card flex items-center gap-3 p-4 transition-colors hover:border-accent/50"><ArrowLeft size={18} className="text-accent" aria-hidden /><span><span className="block text-xs text-mist">{t('Previous project')}</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
-            <Link href={`/projects/${next.slug}/`} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-accent/50"><span><span className="block text-xs text-mist">{t('Next project')}</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-accent" aria-hidden /></Link>
+          <nav aria-label={t("Other projects")} className="mt-10 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+            <Link href={localizePath(`/projects/${prev.slug}/`, language)} className="card flex items-center gap-3 p-4 transition-colors hover:border-accent/50"><ArrowLeft size={18} className="text-accent" aria-hidden /><span><span className="block text-xs text-mist">{t('Previous project')}</span><span className="font-display font-semibold">{prev.name}</span></span></Link>
+            <Link href={localizePath(`/projects/${next.slug}/`, language)} className="card flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-accent/50"><span><span className="block text-xs text-mist">{t('Next project')}</span><span className="font-display font-semibold">{next.name}</span></span><ArrowRight size={18} className="text-accent" aria-hidden /></Link>
           </nav>
         </div>
       </main>

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `${p.name} case study: ${p.kind} | ${site.name}`;
   return {
     title, description: p.description,
-    alternates: { canonical: `/projects/${p.slug}/` },
+    alternates: { canonical: `/projects/${p.slug}/`, languages: { en: `/projects/${p.slug}/`, tr: `/tr/projects/${p.slug}/` } },
     openGraph: { type: 'article', url: `${site.domain}/projects/${p.slug}/`, siteName: site.name, title, description: p.description, images: [{ url: '/og.png', width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', title, description: p.description, images: ['/og.png'] },
   };

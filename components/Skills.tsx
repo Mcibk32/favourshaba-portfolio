@@ -18,7 +18,7 @@ export default function Skills() {
                 <h3 className="font-display text-lg font-semibold">{t(g.title)}</h3>
               </div>
               <ul className="mt-5 flex flex-wrap gap-2">
-                {g.items.map((s) => <li key={s} className="chip !text-sm !text-white/90">{s}</li>)}
+                {g.items.map((s) => <li key={s} className="chip !text-sm !text-white/90">{t(s)}</li>)}
               </ul>
             </div>
           ))}
