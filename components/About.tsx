@@ -17,7 +17,7 @@ export default function About() {
             {t('I believe great digital products combine thoughtful design, reliable engineering and a clear understanding of the people who use them.')}
           </blockquote>
           <div className="flex flex-wrap gap-3">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><GithubIcon className="h-4 w-4" /> GitHub profile<span className="sr-only"> (opens in a new tab)</span></a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><GithubIcon className="h-4 w-4" /> GitHub profile<span className="sr-only"> {t("(opens in a new tab)")}</span></a>
             {site.linkedin && <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><LinkedinIcon className="h-4 w-4" /> LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>}
           </div>
         </div>
