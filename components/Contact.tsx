@@ -58,16 +58,16 @@ export default function Contact() {
       if (res.ok) { setStatus('success'); setValues(empty); return; }
       if (res.status === 422 && data.fields) { setErrors(data.fields); setStatus('idle'); focusFirst(data.fields); return; }
       const msg: Record<string, string> = {
-        rate_limited: '{t('You have sent several messages recently. Please try again later.')}',
-        too_fast: '{t('That was very quick. Please check your message and try again.')}',
-        captcha: '{t('The spam check did not pass. Please try again.')}',
-        not_configured: '{t('The contact form is not available right now.')}',
+        rate_limited: t('You have sent several messages recently. Please try again later.'),
+        too_fast: t('That was very quick. Please check your message and try again.'),
+        captcha: t('The spam check did not pass. Please try again.'),
+        not_configured: t('The contact form is not available right now.'),
       };
-      setNotice(msg[data.error] ?? '{t('Something went wrong sending your message. Please try again.')}');
+      setNotice(msg[data.error] ?? t('Something went wrong sending your message. Please try again.'));
       setStatus('error');
       (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
     } catch {
-      setNotice('{t('Could not reach the server. Check your connection and try again.')}');
+      setNotice(t('Could not reach the server. Check your connection and try again.'));
       setStatus('error');
     }
   }
@@ -113,7 +113,7 @@ export default function Contact() {
               </div>
               {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />}
               <button type="submit" disabled={status === 'loading'} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">
-                {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />{t('Sending…')}</> : <><Send size={16} aria-hidden />Send message</>}
+                {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />{t('Sending…')}</> : <><Send size={16} aria-hidden />{t('Send message')}</>}
               </button>
               <div role="alert" aria-live="assertive">
                 {status === 'error' && <p className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /><span>{notice}{site.email && <> You can also email me at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</span></p>}
