@@ -77,7 +77,7 @@ export default function Contact() {
     name: k, value: values[k], onChange: set(k), 'aria-invalid': err(k) ? true : undefined,
     'aria-describedby': err(k) ? `${k}-error` : undefined, className: `${field} ${err(k) ? 'border-red-400' : 'border-line'}`,
   });
-  const fieldError = (k: keyof ContactInput) => err(k) ? <p id={`${k}-error`} className="mt-1.5 text-sm text-red-300">{err(k)}</p> : null;
+  const fieldError = (k: keyof ContactInput) => err(k) ? <p id={`${k}-error`} className="mt-1.5 text-sm text-red-300">{t(err(k) ?? '')}</p> : null;
 
   return (
     <section id="contact" className="section border-t border-line/60" aria-labelledby="contact-title">
