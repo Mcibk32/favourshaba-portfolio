@@ -524,6 +524,21 @@ const translations: Record<string, string> = {
   'Footer navigation':'Alt bilgi gezinmesi',
   '(opens in a new tab)':'(yeni sekmede açılır)',
   'March 2026':'Mart 2026','August 2026':'Ağustos 2026','November 2026':'Kasım 2026'
+,
+  'Portrait of Favour Shaba, wearing a navy-blue collared shirt.':'Lacivert yakalı bir gömlek giyen Favour Shaba’nın portresi.',
+  'Istanbul, Türkiye':'İstanbul, Türkiye',
+  'Responsive web design':'Duyarlı web tasarımı',
+  'Authentication (Clerk, JWT)':'Kimlik doğrulama (Clerk, JWT)',
+  'Payment integration (Paystack)':'Ödeme entegrasyonu (Paystack)',
+  'Rate limiting and security headers':'Hız sınırlama ve güvenlik başlıkları',
+  'Relational schema design':'İlişkisel şema tasarımı',
+  'Capacitor (Android)':'Capacitor (Android)',
+  'Cloudflare (DNS and email routing)':'Cloudflare (DNS ve e-posta yönlendirme)',
+  'Git-based deployment':'Git tabanlı dağıtım',
+  'Client and API separation':'İstemci ve API ayrımı',
+  'One API for web and mobile':'Web ve mobil için tek API',
+  'Role-based admin access':'Rol tabanlı yönetici erişimi',
+  'Audit and activity logging':'Denetim ve etkinlik kayıtları'
 };
 
 type ContextValue = { language: Language; setLanguage: (language: Language) => void; t: (value: string) => string };
