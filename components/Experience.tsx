@@ -1,11 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useLanguage } from '@/lib/i18n';
+import { localizePath, useLanguage } from '@/lib/i18n';
 import { ExternalLink } from 'lucide-react';
 import { experience, journey, projects } from '@/data/site';
 
 export default function Experience() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const showPlaceholder = experience.length === 0 && process.env.NODE_ENV !== 'production';
   return (
     <section id="experience" className="section border-t border-line/60" aria-labelledby="experience-title">
@@ -36,7 +36,7 @@ export default function Experience() {
             <ul className="mt-6 space-y-3">
               {projects.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/projects/${p.slug}/`} className="card flex items-center justify-between gap-4 p-4 transition-colors hover:border-accent/50">
+                  <Link href={localizePath(`/projects/${p.slug}/`, language)} className="card flex items-center justify-between gap-4 p-4 transition-colors hover:border-accent/50">
                     <span><span className="block font-medium">{p.name}</span><span className="text-sm text-mist">{t(p.roleTitle)}</span></span>
                     <span className="chip !border-accent/40 !text-accent">{t(p.status)}</span>
                   </Link>
