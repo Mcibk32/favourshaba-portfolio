@@ -56,7 +56,7 @@ export default function ProjectDetails({ slug }: { slug: string }) {
           <section id="gallery" className="mt-14 scroll-mt-24" aria-labelledby="gallery-title">
             <H id="gallery-title">{t('Interface previews')}</H>
             <p className="mt-2 max-w-2xl text-sm text-mist">
-              {allReal ? 'Screenshots from the project. Select an image to enlarge it.' : hasReal ? 'Each image is labelled as a real screenshot or a UI concept. Select an image to enlarge it.' : 'These are UI concepts: design explorations of the intended interface, not screenshots of working software. Select an image to enlarge it.'}
+              {allReal ? t('Screenshots from the project. Select an image to enlarge it.') : hasReal ? t('Each image is labelled as a real screenshot or a UI concept. Select an image to enlarge it.') : t('These are UI concepts: design explorations of the intended interface, not screenshots of working software. Select an image to enlarge it.')}
             </p>
             <div className="mt-6"><Gallery slug={p.slug} shots={p.shots} /></div>
           </section>
@@ -65,27 +65,27 @@ export default function ProjectDetails({ slug }: { slug: string }) {
             <div className="space-y-12">
               <section aria-labelledby="objective"><H id="objective">{t('Objective')}</H><p className="mt-3 leading-relaxed text-mist">{t(p.objective)}</p></section>
               {p.workDone.length > 0 && <section aria-labelledby="done"><H id="done">{t('Development work so far')}</H>
-                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-mist">{p.workDone.map((w) => <li key={w}>{w}</li>)}</ul></section>}
+                <ul className="mt-4 list-disc space-y-1.5 pl-5 text-mist">{p.workDone.map((w) => <li key={w}>{t(w)}</li>)}</ul></section>}
               <section aria-labelledby="features"><H id="features">{t(p.featuresHeading)}</H>
-                <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="card flex gap-3 p-4 text-sm leading-relaxed text-mist"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{f}</li>)}</ul>
-                {p.status !== 'Completed' && <p className="mt-3 text-sm text-mist">This project is {p.status.toLowerCase()}, so features are at different stages and may change.</p>}
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="card flex gap-3 p-4 text-sm leading-relaxed text-mist"><span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />{t(f)}</li>)}</ul>
+                {p.status !== 'Completed' && <p className="mt-3 text-sm text-mist">{t('This project is in development, so features are at different stages and may change.')}</p>}
               </section>
-              {p.decisions.length > 0 && <section aria-labelledby="decisions"><H id="decisions">{p.decisionsHeading}</H>
-                <ul className="mt-4 space-y-3">{p.decisions.map((d) => <li key={d.title} className="card p-4"><p className="font-medium">{d.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{d.text}</p></li>)}</ul></section>}
+              {p.decisions.length > 0 && <section aria-labelledby="decisions"><H id="decisions">{t(p.decisionsHeading)}</H>
+                <ul className="mt-4 space-y-3">{p.decisions.map((d) => <li key={d.title} className="card p-4"><p className="font-medium">{t(d.title)}</p><p className="mt-1 text-sm leading-relaxed text-mist">{t(d.text)}</p></li>)}</ul></section>}
               {p.challenges.length > 0 && <section aria-labelledby="challenges"><H id="challenges">{t('Challenges and approach')}</H>
-                <ul className="mt-4 space-y-3">{p.challenges.map((c) => <li key={c.title} className="card p-4"><p className="font-medium">{c.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{c.text}</p></li>)}</ul></section>}
+                <ul className="mt-4 space-y-3">{p.challenges.map((c) => <li key={c.title} className="card p-4"><p className="font-medium">{t(c.title)}</p><p className="mt-1 text-sm leading-relaxed text-mist">{t(c.text)}</p></li>)}</ul></section>}
               <section aria-labelledby="walk"><H id="walk">{t('Interface walkthrough')}</H>
                 <ol className="mt-4 space-y-4">{p.shots.map((s, n) => (
-                  <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">{n + 1}</span><div><p className="font-medium">{s.title}</p><p className="mt-1 text-sm leading-relaxed text-mist">{s.explains}</p></div></li>
+                  <li key={s.id} className="card flex gap-4 p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">{n + 1}</span><div><p className="font-medium">{t(s.title)}</p><p className="mt-1 text-sm leading-relaxed text-mist">{t(s.explains)}</p></div></li>
                 ))}</ol>
               </section>
             </div>
             <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-              <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">{t('Current status')}</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-accent">{p.status}.</span> {t(p.statusNote.replace(/^(In development|Concept)\.\s*/, ''))}</p></section>
-              <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">{t('My role')}</h2><p className="mt-1 text-sm font-medium text-white/90">{p.roleTitle}</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{r}</li>)}</ul></section>
+              <section className="card p-5" aria-labelledby="status"><h2 id="status" className="font-display text-lg font-semibold">{t('Current status')}</h2><p className="mt-2 text-sm leading-relaxed text-mist"><span className="font-medium text-accent">{t(p.status)}.</span> {t(p.statusNote.replace(/^(In development|Concept)\.\s*/, ''))}</p></section>
+              <section className="card p-5" aria-labelledby="role"><h2 id="role" className="font-display text-lg font-semibold">{t('My role')}</h2><p className="mt-1 text-sm font-medium text-white/90">{t(p.roleTitle)}</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">{p.role.map((r) => <li key={r}>{t(r)}</li>)}</ul></section>
               <section className="card p-5" aria-labelledby="tech"><h2 id="tech" className="font-display text-lg font-semibold">{p.technologies.length ? p.techLabel : t('Focus areas')}</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">{(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}</ul>
-                {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-3 text-xs text-mist">These describe the intended direction, not a finished system.</p>}</section>
+                {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-3 text-xs text-mist">{t('These describe the intended direction, not a finished system.')}</p>}</section>
               <section className="card p-5" aria-labelledby="links"><h2 id="links" className="font-display text-lg font-semibold">{t('Links')}</h2>
                 {p.github || p.liveUrl || p.caseStudyUrl ? (
                   <div className="mt-3 flex flex-col gap-2 text-sm">
@@ -99,7 +99,7 @@ export default function ProjectDetails({ slug }: { slug: string }) {
           </div>
 
           <section className="card mt-16 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center" aria-label="Work with me">
-            <p className="max-w-xl text-lg">Need a similar product designed and built? I&apos;d be glad to talk it through.</p>
+            <p className="max-w-xl text-lg">{t("Need a similar product designed and built? I'd be glad to talk it through.")}</p>
             <Link href="/#contact" className="btn btn-primary">{t('Start a project')}<ArrowRight size={16} aria-hidden /></Link>
           </section>
 
