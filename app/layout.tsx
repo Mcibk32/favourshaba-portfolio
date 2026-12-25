@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.domain),
   title: site.seoTitle,
   description: site.seoDescription,
-  alternates: { canonical: '/', languages: { en: '/', tr: '/tr' } },
+  alternates: { canonical: '/', languages: { en: '/', tr: '/tr/' } },
   authors: [{ name: site.name, url: site.domain }],
   openGraph: {
     type: 'website', url: site.domain, siteName: site.name, title: site.seoTitle, description: site.seoDescription,
