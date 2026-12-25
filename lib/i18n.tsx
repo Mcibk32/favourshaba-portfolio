@@ -93,7 +93,21 @@ const translations: Record<string, string> = {
   'Projects I am building':'Geliştirdiğim projeler',
   'Contact form':'İletişim formu','Leave this empty':'Bu alanı boş bırakın',
   'You can also email me at ':'Bana şu adresten de e-posta gönderebilirsiniz: ',
-  'Skip to content':'İçeriğe geç'
+  'Skip to content':'İçeriğe geç',
+  'Frontend Development':'Ön Uç Geliştirme','Backend Development':'Arka Uç Geliştirme','Programming Languages':'Programlama Dilleri',
+  'Four products I\'m designing and building. ':'Tasarladığım ve geliştirdiğim dört ürün. ',
+  'Links appear only where they exist, and any interface not yet captured from the real application is labelled as a UI concept.':'Bağlantılar yalnızca mevcut olduklarında gösterilir; gerçek uygulamadan alınmamış arayüzler konsept olarak etiketlenir.',
+  'Screenshots from the project. Select an image to enlarge it.':'Projeden ekran görüntüleri. Büyütmek için bir görsel seçin.',
+  'Each image is labelled as a real screenshot or a UI concept. Select an image to enlarge it.':'Her görsel gerçek ekran görüntüsü veya arayüz konsepti olarak etiketlenmiştir. Büyütmek için seçin.',
+  'These are UI concepts: design explorations of the intended interface, not screenshots of working software. Select an image to enlarge it.':'Bunlar arayüz konseptleridir; çalışan yazılımın ekran görüntüleri değil, hedeflenen arayüzün tasarım denemeleridir. Büyütmek için seçin.',
+  'These describe the intended direction, not a finished system.':'Bunlar tamamlanmış bir sistemi değil, planlanan yönü açıklar.',
+  'This project is in development, so features are at different stages and may change.':'Bu proje geliştirme aşamasındadır; özellikler farklı aşamalardadır ve değişebilir.',
+  'Contact form':'İletişim formu','All rights reserved.':'Tüm hakları saklıdır.',
+  'The screens below are UI concepts that show the intended design; they are not screenshots of the running application. The payment and escrow functionality described here is part of ongoing development and should not be read as a launched product.':'Aşağıdaki ekranlar hedeflenen tasarımı gösteren arayüz konseptleridir; çalışan uygulamadan alınmış ekran görüntüleri değildir. Burada açıklanan ödeme ve emanet işlevleri geliştirme sürecindedir ve yayına alınmış bir ürün olarak değerlendirilmemelidir.',
+  'The screens below are UI concepts for the planned interface; they are not screenshots of a working product. The architecture described here is planned; it is not a completed production system.':'Aşağıdaki ekranlar planlanan arayüzün konseptleridir; çalışan bir üründen alınmış ekran görüntüleri değildir. Açıklanan mimari planlanmaktadır ve tamamlanmış bir üretim sistemi değildir.',
+  'The screens below are UI concepts using the navy and gold direction; they are not a finished website or a custom software platform.':'Aşağıdaki ekranlar lacivert ve altın renk yönünü kullanan arayüz konseptleridir; tamamlanmış bir web sitesi veya özel yazılım platformu değildir.',
+  'The screens below are UI concepts; the features they show are not claimed to be working yet. The roadmap features are planned; the complete application is not finished.':'Aşağıdaki ekranlar arayüz konseptleridir; gösterdikleri özelliklerin çalıştığı iddia edilmemektedir. Yol haritasındaki özellikler planlanmıştır; uygulama henüz tamamlanmamıştır.'
+
 
 };
 
