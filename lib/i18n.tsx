@@ -430,7 +430,7 @@ const translations: Record<string, string> = {
   'Clear navigation, readable type and accessible interactions.':'Açık gezinme, okunabilir yazı tipleri ve erişilebilir etkileşimler.',
   'Features chosen to solve a real problem, not to pad a list.':'Listeyi uzatmak için değil, gerçek bir sorunu çözmek için seçilen özellikler.',
   'Türkçe’ye geç':'Türkçe’ye geç',
-  'Switch to English':'İngilizceye geç'
+  'Switch to English':'İngilizceye geç',
   'UI concept':'Arayüz konsepti',
   'Sample listing':'Örnek ilan',
   'Start enquiry':'Başvuru başlat',
@@ -498,7 +498,7 @@ const translations: Record<string, string> = {
   'Please add a short subject.':'Lütfen kısa bir konu ekleyin.',
   'Subject is too long (120 characters maximum).':'Konu çok uzun (en fazla 120 karakter).',
   'Please write at least 20 characters so I understand your request.':'Talebinizi anlayabilmem için lütfen en az 20 karakter yazın.',
-  'Message is too long (4000 characters maximum).':'Mesaj çok uzun (en fazla 4000 karakter).'
+  'Message is too long (4000 characters maximum).':'Mesaj çok uzun (en fazla 4000 karakter).',
   'Destination one':'Birinci destinasyon',
   'Destination two':'İkinci destinasyon',
   'Destination three':'Üçüncü destinasyon',
