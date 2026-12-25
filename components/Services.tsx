@@ -1,11 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useLanguage } from '@/lib/i18n';
+import { localizePath, useLanguage } from '@/lib/i18n';
 import { projects, services } from '@/data/site';
 import { Icon } from './Icons';
 
 export default function Services() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="services" className="section border-t border-line/60" aria-labelledby="services-title">
       <div className="container-x">
@@ -18,7 +18,7 @@ export default function Services() {
               <h3 className="mt-5 font-display text-xl font-semibold">{t(s.title)}</h3>
               <p className="mb-4 mt-2 leading-relaxed text-mist">{t(s.text)}</p>
               <p className="mt-auto border-t border-line pt-4 text-sm text-white/90">{t(s.benefit)}</p>
-              {s.project && <Link href={`/projects/${s.project}/`} className="mt-3 text-sm text-accent hover:underline">{t('Related project: ')}{projects.find((p) => p.slug === s.project)?.name} {t('(in development)')}</Link>}
+              {s.project && <Link href={localizePath(`/projects/${s.project}/`, language)} className="mt-3 text-sm text-accent hover:underline">{t('Related project: ')}{projects.find((p) => p.slug === s.project)?.name} {t('(in development)')}</Link>}
             </li>
           ))}
         </ul>
