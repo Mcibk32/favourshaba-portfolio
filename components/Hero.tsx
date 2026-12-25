@@ -19,7 +19,7 @@ export default function Hero() {
             </p>
           )}
           <h1 id="hero-title" className="rise font-display text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-[3.9rem]" style={{ animationDelay: '.05s' }}>
-            t('Building Digital Products. Engineering Solutions. Creating Impact.')
+            {t('Building Digital Products. Engineering Solutions. Creating Impact.')}
           </h1>
           <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-mist" style={{ animationDelay: '.15s' }}>
             {t("I'm Favour Shaba, a software developer and technology entrepreneur based in Istanbul. I build digital experiences, software products and technology solutions, from the idea and the interface to the API and database behind it.")}
