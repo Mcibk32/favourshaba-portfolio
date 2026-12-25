@@ -2,10 +2,12 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { nav, site } from '@/data/site';
+import { useLanguage } from '@/lib/i18n';
 
 export default function Nav({ prefix = '', current = '#home' }: { prefix?: string; current?: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(current);
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const ids = nav.map((n) => n.href.slice(1));
@@ -25,24 +27,27 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
-      <nav aria-label="Main" className="container-x flex h-16 items-center justify-between">
+      <nav aria-label={t('Main')} className="container-x flex h-16 items-center justify-between">
         <a href={`${prefix}#home`} className="font-display text-lg font-semibold tracking-tight" aria-label={`${site.name} — home`}>
           Favour<span className="text-accent">.</span>Shaba
         </a>
         <ul className="hidden items-center gap-1 lg:flex">
-          {nav.filter((n) => n.href !== '#home' || true).map((n) => (
+          {nav.map((n) => (
             <li key={n.href}>
               <a href={prefix + n.href} aria-current={active === n.href ? 'true' : undefined}
                 className={`rounded-lg px-3 py-2 text-sm transition-colors hover:text-white ${active === n.href ? 'text-accent' : 'text-mist'}`}>
-                {n.label}
+                {t(n.label)}
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <a href={`${prefix}#contact`} className="btn btn-primary hidden !py-2 sm:inline-flex">Let&apos;s Talk</a>
+          <button type="button" onClick={() => setLanguage(language === 'en' ? 'tr' : 'en')}
+            className="rounded-lg border border-line px-2.5 py-2 text-xs font-semibold tracking-wide text-mist hover:border-accent hover:text-accent"
+            aria-label={language === 'en' ? 'Türkçe’ye geç' : 'Switch to English'}>{language.toUpperCase()}</button>
+          <a href={`${prefix}#contact`} className="btn btn-primary hidden !py-2 sm:inline-flex">{t("Let's Talk")}</a>
           <button type="button" className="rounded-lg border border-line p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+            aria-label={open ? t('Close menu') : t('Open menu')} onClick={() => setOpen(!open)}>
             {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
           </button>
         </div>
@@ -52,10 +57,10 @@ export default function Nav({ prefix = '', current = '#home' }: { prefix?: strin
           <ul className="container-x flex flex-col py-3">
             {nav.map((n) => (
               <li key={n.href}>
-                <a href={prefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-accent' : 'text-white'}`}>{n.label}</a>
+                <a href={prefix + n.href} onClick={() => setOpen(false)} className={`block rounded-lg px-2 py-3 text-base ${active === n.href ? 'text-accent' : 'text-white'}`}>{t(n.label)}</a>
               </li>
             ))}
-            <li className="pt-2"><a href={`${prefix}#contact`} onClick={() => setOpen(false)} className="btn btn-primary w-full">Let&apos;s Talk</a></li>
+            <li className="pt-2"><a href={`${prefix}#contact`} onClick={() => setOpen(false)} className="btn btn-primary w-full">{t("Let's Talk")}</a></li>
           </ul>
         </div>
       )}

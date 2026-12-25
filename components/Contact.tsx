@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Mail, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { site } from '@/data/site';
+import { useLanguage } from '@/lib/i18n';
 import { validateContact, type ContactErrors, type ContactInput } from '@/lib/contact';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -11,6 +12,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 const empty: ContactInput = { name: '', email: '', subject: '', message: '' };
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [values, setValues] = useState<ContactInput>(empty);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>('idle');
@@ -56,16 +58,16 @@ export default function Contact() {
       if (res.ok) { setStatus('success'); setValues(empty); return; }
       if (res.status === 422 && data.fields) { setErrors(data.fields); setStatus('idle'); focusFirst(data.fields); return; }
       const msg: Record<string, string> = {
-        rate_limited: 'You have sent several messages recently. Please try again later.',
-        too_fast: 'That was very quick. Please check your message and try again.',
-        captcha: 'The spam check did not pass. Please try again.',
-        not_configured: 'The contact form is not available right now.',
+        rate_limited: t('You have sent several messages recently. Please try again later.'),
+        too_fast: t('That was very quick. Please check your message and try again.'),
+        captcha: t('The spam check did not pass. Please try again.'),
+        not_configured: t('The contact form is not available right now.'),
       };
-      setNotice(msg[data.error] ?? 'Something went wrong sending your message. Please try again.');
+      setNotice(msg[data.error] ?? t('Something went wrong sending your message. Please try again.'));
       setStatus('error');
       (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
     } catch {
-      setNotice('Could not reach the server. Check your connection and try again.');
+      setNotice(t('Could not reach the server. Check your connection and try again.'));
       setStatus('error');
     }
   }
@@ -81,8 +83,8 @@ export default function Contact() {
     <section id="contact" className="section border-t border-line/60" aria-labelledby="contact-title">
       <div className="container-x grid gap-12 lg:grid-cols-[.9fr_1.1fr]">
         <div>
-          <h2 id="contact-title" className="h2">Have an Idea? Let&apos;s Build Something Great.</h2>
-          <p className="lead">Whether you&apos;re starting a new project, improving an existing product or looking for a developer to join your team, I&apos;d be happy to discuss the opportunity.</p>
+          <h2 id="contact-title" className="h2">{t("Have an Idea? Let's Build Something Great.")}</h2>
+          <p className="lead">{t("Whether you're starting a new project, improving an existing product or looking for a developer to join your team, I'd be happy to discuss the opportunity.")}</p>
           <ul className="mt-8 space-y-3 text-mist">
             {site.email && <li><a href={`mailto:${site.email}`} className="inline-flex items-center gap-3 hover:text-accent"><Mail size={18} aria-hidden />{site.email}</a></li>}
             <li><a href={site.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-accent"><GithubIcon className="h-[18px] w-[18px]" />GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
@@ -93,25 +95,25 @@ export default function Contact() {
           {status === 'success' ? (
             <div role="status" className="py-8 text-center">
               <CheckCircle2 className="mx-auto text-accent" size={40} aria-hidden />
-              <h3 className="mt-4 font-display text-2xl font-semibold">Message sent</h3>
-              <p className="mx-auto mt-2 max-w-sm text-mist">Thank you. I&apos;ll reply to the email address you provided as soon as I can.</p>
-              <button type="button" className="btn btn-ghost mt-6" onClick={() => { setStatus('idle'); started.current = Date.now(); }}>Send another message</button>
+              <h3 className="mt-4 font-display text-2xl font-semibold">{t('Message sent')}</h3>
+              <p className="mx-auto mt-2 max-w-sm text-mist">{t("Thank you. I'll reply to the email address you provided as soon as I can.")}</p>
+              <button type="button" className="btn btn-ghost mt-6" onClick={() => { setStatus('idle'); started.current = Date.now(); }}>{t('Send another message')}</button>
             </div>
           ) : (
             <>
               <div className="grid gap-5 sm:grid-cols-2">
-                <div><label htmlFor="c-name" className="block text-sm">Name</label><input id="c-name" autoComplete="name" required placeholder="Your name" {...common('name')} />{fieldError('name')}</div>
-                <div><label htmlFor="c-email" className="block text-sm">Email</label><input id="c-email" type="email" autoComplete="email" required placeholder="you@company.com" {...common('email')} />{fieldError('email')}</div>
+                <div><label htmlFor="c-name" className="block text-sm">{t('Name')}</label><input id="c-name" autoComplete="name" required placeholder={t('Your name')} {...common('name')} />{fieldError('name')}</div>
+                <div><label htmlFor="c-email" className="block text-sm">{t('Email')}</label><input id="c-email" type="email" autoComplete="email" required placeholder={t('you@company.com')} {...common('email')} />{fieldError('email')}</div>
               </div>
-              <div><label htmlFor="c-subject" className="block text-sm">Subject</label><input id="c-subject" required placeholder="What is this about?" {...common('subject')} />{fieldError('subject')}</div>
-              <div><label htmlFor="c-message" className="block text-sm">Message</label><textarea id="c-message" rows={6} required placeholder="Tell me about your goals, timeline and anything else that helps." {...common('message')} />{fieldError('message')}</div>
+              <div><label htmlFor="c-subject" className="block text-sm">{t('Subject')}</label><input id="c-subject" required placeholder={t('What is this about?')} {...common('subject')} />{fieldError('subject')}</div>
+              <div><label htmlFor="c-message" className="block text-sm">{t('Message')}</label><textarea id="c-message" rows={6} required placeholder={t('Tell me about your goals, timeline and anything else that helps.')} {...common('message')} />{fieldError('message')}</div>
               {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
               <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
                 <label>Leave this empty<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
               {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />}
               <button type="submit" disabled={status === 'loading'} className="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">
-                {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />Sending…</> : <><Send size={16} aria-hidden />Send message</>}
+                {status === 'loading' ? <><Loader2 size={16} className="animate-spin" aria-hidden />{t('Sending…')}</> : <><Send size={16} aria-hidden />{t('Send message')}</>}
               </button>
               <div role="alert" aria-live="assertive">
                 {status === 'error' && <p className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200"><AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden /><span>{notice}{site.email && <> You can also email me at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.</>}</span></p>}
