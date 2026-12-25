@@ -29,9 +29,9 @@ export default function Projects() {
                     </div>
                     <p className="mt-1 text-sm text-mist">{t(p.kind)} · {t(p.roleTitle)}</p>
                     <p className="mt-3 leading-relaxed text-mist">{t(p.description)}</p>
-                    {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-4 text-xs font-medium uppercase tracking-wide text-mist">{p.techLabel}</p>}
-                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={p.technologies.length ? p.techLabel : 'Focus areas'}>
-                      {(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t}</li>)}
+                    {p.technologies.length > 0 && p.techLabel !== 'Technologies used' && <p className="mt-4 text-xs font-medium uppercase tracking-wide text-mist">{t(p.techLabel)}</p>}
+                    <ul className="mt-3 flex flex-wrap gap-2" aria-label={t(p.technologies.length ? p.techLabel : 'Focus areas')}>
+                      {(p.technologies.length ? p.technologies : p.focus).map((t) => <li key={t} className="chip">{t(t)}</li>)}
                     </ul>
                     <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
                       <Link href={`/projects/${p.slug}/`} className="btn btn-primary !py-2">{t('Explore project')}<ArrowRight size={16} aria-hidden /></Link>
