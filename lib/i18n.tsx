@@ -249,7 +249,7 @@ const translations: Record<string, string> = {
   'Previous':'Önceki',
   'Next':'Sonraki',
   'Screenshot':'Ekran görüntüsü',
-  'UI Concept':'Arayüz konsepti'
+  'UI Concept':'Arayüz konsepti',
 
   'Databases':'Veritabanları',
   'Frameworks and Libraries':'Çerçeveler ve Kütüphaneler',
