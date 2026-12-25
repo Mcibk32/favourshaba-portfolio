@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 export type Language = 'en' | 'tr';
 
@@ -531,13 +531,26 @@ const LanguageContext = createContext<ContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [language, setLanguageState] = useState<Language>('en');
   useEffect(() => {
-    setLanguageState(pathname === '/tr' || pathname.startsWith('/tr/') ? 'tr' : 'en');
-  }, [pathname]);
+    const isTurkishPath = pathname === '/tr' || pathname.startsWith('/tr/');
+    if (isTurkishPath) {
+      setLanguageState('tr');
+      window.localStorage.setItem('favourshaba-language', 'tr');
+      return;
+    }
+    const saved = window.localStorage.getItem('favourshaba-language');
+    if (pathname === '/' && saved === 'tr') {
+      setLanguageState('tr');
+      router.replace('/tr/');
+      return;
+    }
+    setLanguageState('en');
+    window.localStorage.setItem('favourshaba-language', 'en');
+  }, [pathname, router]);
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem('favourshaba-language', language);
     if (window.location.pathname === '/') {
       document.title = language === 'tr'
         ? 'Favour Shaba | Yazılım Geliştirici ve Dijital Ürün Geliştirici'
