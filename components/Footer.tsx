@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon } from './Icons';
 
 export default function Footer({ prefix = '' }: { prefix?: string }) {
   const { t, language } = useLanguage();
-  const resolvedPrefix = language === 'tr' ? (prefix ? `/tr${prefix}` : '/tr') : prefix;
+  const resolvedPrefix = language === 'tr' ? (prefix ? `/tr${prefix}` : '/tr/') : prefix;
   return (
     <footer className="border-t border-line bg-panel/50">
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_auto]">
